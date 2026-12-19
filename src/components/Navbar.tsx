@@ -181,7 +181,7 @@ export function Navbar() {
                 <span className="hidden sm:inline">Account</span>
               </Link>
             ) : (
-              <div className="hidden items-center gap-1.5 sm:flex">
+              <div className="flex items-center gap-1.5">
                 <Link
                   href="/login"
                   className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
@@ -195,7 +195,7 @@ export function Navbar() {
                 </Link>
                 <Link
                   href="/signup"
-                  className="rounded-full bg-[#0f4c5c] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0a3642]"
+                  className="hidden rounded-full bg-[#0f4c5c] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0a3642] sm:inline-block"
                 >
                   Sign Up
                 </Link>
