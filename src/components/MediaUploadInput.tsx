@@ -1,24 +1,35 @@
 "use client";
 
 import React, { useRef, useState } from "react";
-import { UploadCloud, Loader2, CheckCircle2, Film, Image as ImageIcon } from "lucide-react";
+import {
+  UploadCloud,
+  Loader2,
+  CheckCircle2,
+  Film,
+  Image as ImageIcon,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+
+const MAX_FILE_SIZE_MB = 50;
 
 export function MediaUploadInput({
   folder,
   value,
   onChange,
   label = "Upload Photo or Video",
+  recommendedSize = "1200 × 800 px (3:2 landscape) · Max 50 MB",
 }: {
   folder: string;
   value: string;
   onChange: (url: string) => void;
   label?: string;
+  recommendedSize?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
   const [fileName, setFileName] = useState("");
+  const [fileInfo, setFileInfo] = useState("");
 
   const isVideo = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(value);
 
@@ -26,9 +37,16 @@ export function MediaUploadInput({
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+      setError(`File is too large. Maximum allowed size is ${MAX_FILE_SIZE_MB} MB.`);
+      return;
+    }
+
     setUploading(true);
     setError("");
     setFileName(file.name);
+    const sizeMb = (file.size / (1024 * 1024)).toFixed(2);
+    setFileInfo(`${sizeMb} MB`);
 
     try {
       const supabase = createClient();
@@ -55,10 +73,13 @@ export function MediaUploadInput({
   };
 
   return (
-    <div className="space-y-2">
-      <label className="block text-[11px] font-semibold text-slate-600">
+    <div className="space-y-1.5">
+      <label className="block text-[11px] font-semibold text-slate-700">
         {label}
       </label>
+      <p className="text-[11px] text-slate-500">
+        Recommended size: <span className="font-semibold text-indigo-700">{recommendedSize}</span> (auto-fits card box)
+      </p>
 
       <input
         ref={inputRef}
@@ -102,17 +123,20 @@ export function MediaUploadInput({
               className="h-32 w-full object-cover"
             />
           )}
-          <p className="flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-medium text-emerald-700">
-            <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-            {isVideo ? (
-              <span className="flex items-center gap-1">
-                <Film className="h-3 w-3" /> Video ready
-              </span>
-            ) : (
-              <span className="flex items-center gap-1">
-                <ImageIcon className="h-3 w-3" /> Photo ready
-              </span>
-            )}
+          <p className="flex items-center justify-between px-2.5 py-1.5 text-[11px] font-medium text-emerald-700">
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
+              {isVideo ? (
+                <span className="flex items-center gap-1">
+                  <Film className="h-3 w-3" /> Video ready
+                </span>
+              ) : (
+                <span className="flex items-center gap-1">
+                  <ImageIcon className="h-3 w-3" /> Photo ready
+                </span>
+              )}
+            </span>
+            {fileInfo && <span className="text-slate-500">{fileInfo}</span>}
           </p>
         </div>
       )}

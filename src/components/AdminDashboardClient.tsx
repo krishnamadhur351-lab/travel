@@ -879,6 +879,7 @@ export function AdminDashboardClient({
                   value={pkgImage}
                   onChange={setPkgImage}
                   label="Package Photo or Video"
+                  recommendedSize="1200 × 800 px (3:2 landscape) · Max 50 MB"
                 />
                 <button
                   type="submit"
@@ -1015,6 +1016,7 @@ export function AdminDashboardClient({
                   value={destImage}
                   onChange={setDestImage}
                   label="Destination Photo or Video"
+                  recommendedSize="1200 × 750 px (16:10 landscape) · Max 50 MB"
                 />
                 <button
                   type="submit"
@@ -1094,6 +1096,7 @@ export function AdminDashboardClient({
                   value={cruiseImage}
                   onChange={setCruiseImage}
                   label="Cruise Photo or Video"
+                  recommendedSize="1200 × 800 px (3:2 landscape) · Max 50 MB"
                 />
                 <button
                   type="submit"
@@ -1180,6 +1183,7 @@ export function AdminDashboardClient({
                   value={hotelImage}
                   onChange={setHotelImage}
                   label="Hotel Photo or Video"
+                  recommendedSize="1200 × 800 px (3:2 landscape) · Max 50 MB"
                 />
                 <button
                   type="submit"
@@ -1259,6 +1263,7 @@ export function AdminDashboardClient({
                   value={visaImage}
                   onChange={setVisaImage}
                   label="Visa Cover Photo or Video"
+                  recommendedSize="1200 × 750 px (16:10 landscape) · Max 50 MB"
                 />
                 <button
                   type="submit"
@@ -1327,6 +1332,7 @@ export function AdminDashboardClient({
                   value={blogImage}
                   onChange={setBlogImage}
                   label="Blog Cover Photo or Video"
+                  recommendedSize="1200 × 675 px (16:9 landscape) · Max 50 MB"
                 />
                 <button
                   type="submit"
