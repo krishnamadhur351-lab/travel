@@ -83,7 +83,7 @@ export function Navbar() {
                 <ChevronDown className="h-3.5 w-3.5" />
               </Link>
               {destDropdownOpen && (
-                <div className="absolute left-0 top-full w-56 rounded-2xl border border-gray-100 bg-white p-2 text-[#182226] shadow-xl">
+                <div className="animate-modal-in absolute left-0 top-full w-56 rounded-2xl border border-gray-100 bg-white p-2 text-[#182226] shadow-xl">
                   <Link
                     href="/destinations"
                     className="block rounded-xl px-3 py-2 text-xs font-semibold text-[#0f4c5c] hover:bg-[#faf7f2]"
@@ -181,8 +181,14 @@ export function Navbar() {
 
       {/* Slide-over Drawer */}
       {drawerOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs">
-          <div className="flex h-full w-80 max-w-full flex-col justify-between bg-[#0a2e38] p-6 text-white shadow-2xl">
+        <div
+          onClick={() => setDrawerOpen(false)}
+          className="animate-fade-in fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="animate-drawer-in flex h-full w-80 max-w-full flex-col justify-between bg-[#0a2e38] p-6 text-white shadow-2xl"
+          >
             <div>
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
                 <span className="font-display text-xl font-bold tracking-wider">

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { UIProvider } from "@/components/UIProvider";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { FloatingWidgets } from "@/components/FloatingWidgets";
+import { NavigationProgress } from "@/components/NavigationProgress";
 import { createClient } from "@/lib/supabase/server";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -43,9 +45,12 @@ export default async function RootLayout({
       className={`${plusJakarta.variable} ${playfair.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#182226]">
+        <Suspense fallback={null}>
+          <NavigationProgress />
+        </Suspense>
         <UIProvider destinations={destinations || []}>
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="animate-page-in flex-1">{children}</main>
           <Footer />
           <FloatingWidgets />
         </UIProvider>
