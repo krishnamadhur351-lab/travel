@@ -3,9 +3,7 @@ import { Suspense } from "react";
 import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { UIProvider } from "@/components/UIProvider";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { FloatingWidgets } from "@/components/FloatingWidgets";
+import { PublicShell } from "@/components/PublicShell";
 import { NavigationProgress } from "@/components/NavigationProgress";
 import { createClient } from "@/lib/supabase/server";
 
@@ -49,10 +47,7 @@ export default async function RootLayout({
           <NavigationProgress />
         </Suspense>
         <UIProvider destinations={destinations || []}>
-          <Navbar />
-          <main className="animate-page-in flex-1">{children}</main>
-          <Footer />
-          <FloatingWidgets />
+          <PublicShell>{children}</PublicShell>
         </UIProvider>
       </body>
     </html>

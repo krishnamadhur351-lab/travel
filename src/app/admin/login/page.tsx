@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, Mail } from "lucide-react";
+import { ShieldCheck, Lock, Mail } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
@@ -37,57 +37,57 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-[85vh] items-center justify-center bg-[#faf7f2] px-4 pt-16">
-      <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-xl">
+    <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-slate-100">
+      <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
         <div className="text-center">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0f4c5c] text-white">
-            <Lock className="h-5 w-5" />
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg">
+            <ShieldCheck className="h-6 w-6" />
           </span>
-          <h1 className="mt-3 text-2xl font-bold text-[#1a1a1a]">
-            Backend Access Portal
+          <h1 className="mt-4 text-2xl font-bold tracking-tight text-white">
+            TRAVELO Admin Console
           </h1>
-          <p className="mt-1 text-xs text-gray-500">
-            Sign in with your TRAVELO administrator account
+          <p className="mt-1 text-xs text-slate-400">
+            Restricted backend portal for authorized administrators
           </p>
         </div>
 
-        <form onSubmit={handleLogin} className="mt-6 space-y-4">
+        <form onSubmit={handleLogin} className="mt-7 space-y-4">
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-700">
-              Admin Email
+            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              Administrator Email
             </label>
             <div className="relative">
-              <Mail className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+              <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
               <input
                 required
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@TRAVELO.com"
-                className="w-full rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm focus:border-[#0f4c5c] focus:outline-none"
+                placeholder="admin@travelo.app"
+                className="w-full rounded-xl border border-slate-700 bg-slate-800 py-2.5 pl-9 pr-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none sm:text-sm"
               />
             </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium text-gray-700">
+            <label className="mb-1.5 block text-xs font-medium text-slate-300">
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-2.5 h-4 w-4 text-gray-400" />
+              <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
               <input
                 required
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm focus:border-[#0f4c5c] focus:outline-none"
+                className="w-full rounded-xl border border-slate-700 bg-slate-800 py-2.5 pl-9 pr-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none sm:text-sm"
               />
             </div>
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">
+            <p className="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs text-red-400">
               {error}
             </p>
           )}
@@ -95,9 +95,9 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#0f4c5c] py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a3642] disabled:opacity-60"
+            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
           >
-            {loading ? "Signing in..." : "Sign In to Admin Portal"}
+            {loading ? "Authenticating..." : "Sign In to Console"}
           </button>
         </form>
       </div>

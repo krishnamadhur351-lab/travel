@@ -16,6 +16,10 @@ export default async function AdminPage() {
     { data: enquiries },
     { data: packages },
     { data: destinations },
+    { data: cruises },
+    { data: hotels },
+    { data: visas },
+    { data: blogs },
     { data: testimonials },
     { data: subscribers },
     { data: users },
@@ -32,6 +36,13 @@ export default async function AdminPage() {
       .from("destinations")
       .select("*")
       .order("display_order", { ascending: true }),
+    supabase.from("cruises").select("*").order("created_at", { ascending: false }),
+    supabase.from("hotels").select("*").order("created_at", { ascending: false }),
+    supabase.from("visas").select("*").order("country", { ascending: true }),
+    supabase
+      .from("blogs")
+      .select("*")
+      .order("published_at", { ascending: false }),
     supabase
       .from("testimonials")
       .select("*")
@@ -52,6 +63,10 @@ export default async function AdminPage() {
       initialEnquiries={enquiries || []}
       initialPackages={packages || []}
       initialDestinations={destinations || []}
+      initialCruises={cruises || []}
+      initialHotels={hotels || []}
+      initialVisas={visas || []}
+      initialBlogs={blogs || []}
       initialTestimonials={testimonials || []}
       initialSubscribers={subscribers || []}
       initialUsers={users || []}
