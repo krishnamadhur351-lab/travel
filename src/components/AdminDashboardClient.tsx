@@ -12,6 +12,9 @@ import {
   Trash2,
   Plus,
   CheckCircle2,
+  Pencil,
+  Save,
+  X,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type {
@@ -65,6 +68,13 @@ export function AdminDashboardClient({
   const [pkgImage, setPkgImage] = useState(
     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
   );
+
+  // Edit Package Price state
+  const [editingPkgId, setEditingPkgId] = useState<string | null>(null);
+  const [editPriceDisplay, setEditPriceDisplay] = useState("");
+  const [editPriceAmount, setEditPriceAmount] = useState("");
+  const [savingPrice, setSavingPrice] = useState(false);
+  const [priceNotice, setPriceNotice] = useState("");
 
   // Add Destination form state
   const [destName, setDestName] = useState("");
@@ -134,6 +144,37 @@ export function AdminDashboardClient({
   const deletePackage = async (id: string) => {
     const { error } = await supabase.from("packages").delete().eq("id", id);
     if (!error) setPackages((prev) => prev.filter((p) => p.id !== id));
+  };
+
+  const startEditPrice = (p: TravelPackage) => {
+    setEditingPkgId(p.id);
+    setEditPriceDisplay(p.price_display);
+    setEditPriceAmount(p.price_amount != null ? String(p.price_amount) : "");
+    setPriceNotice("");
+  };
+
+  const savePackagePrice = async (id: string) => {
+    if (!editPriceDisplay.trim()) return;
+    setSavingPrice(true);
+    setPriceNotice("");
+    const parsedAmount = editPriceAmount.trim()
+      ? Number(editPriceAmount.trim())
+      : null;
+    const { data, error } = await supabase
+      .from("packages")
+      .update({
+        price_display: editPriceDisplay.trim(),
+        price_amount: Number.isFinite(parsedAmount) ? parsedAmount : null,
+      })
+      .eq("id", id)
+      .select()
+      .single();
+    setSavingPrice(false);
+    if (!error && data) {
+      setPackages((prev) => prev.map((p) => (p.id === id ? data : p)));
+      setEditingPkgId(null);
+      setPriceNotice(`Updated price for "${data.title}"`);
+    }
   };
 
   const addDestination = async (e: React.FormEvent) => {
@@ -376,33 +417,113 @@ export function AdminDashboardClient({
             </form>
 
             <div className="space-y-3 lg:col-span-8">
-              {packages.map((p) => (
-                <div
-                  key={p.id}
-                  className="flex items-center justify-between gap-4 rounded-xl bg-white p-4 shadow-xs"
-                >
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={p.image_url}
-                      alt={p.title}
-                      className="h-14 w-20 rounded-lg object-cover"
-                    />
-                    <div>
-                      <h3 className="text-sm font-bold">{p.title}</h3>
-                      <p className="text-xs text-gray-500">
-                        {p.location_label} · {p.duration_nights}N/{p.duration_days}D ·{" "}
-                        {p.price_display}
-                      </p>
-                    </div>
-                  </div>
-                  <button
-                    onClick={() => deletePackage(p.id)}
-                    className="rounded-lg p-2 text-red-500 hover:bg-red-50"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
+              {priceNotice && (
+                <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-700">
+                  {priceNotice}
                 </div>
-              ))}
+              )}
+              {packages.map((p) => {
+                const isEditing = editingPkgId === p.id;
+                return (
+                  <div
+                    key={p.id}
+                    className="rounded-xl bg-white p-4 shadow-xs"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={p.image_url}
+                          alt={p.title}
+                          className="h-14 w-20 rounded-lg object-cover"
+                        />
+                        <div>
+                          <h3 className="text-sm font-bold">{p.title}</h3>
+                          <p className="text-xs text-gray-500">
+                            {p.location_label} · {p.duration_nights}N/
+                            {p.duration_days}D ·{" "}
+                            <span className="font-semibold text-[#0f4c5c]">
+                              {p.price_display}
+                            </span>
+                            {p.price_amount != null && (
+                              <span className="ml-1 text-[11px] text-gray-400">
+                                (₹{p.price_amount.toLocaleString("en-IN")})
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            isEditing
+                              ? setEditingPkgId(null)
+                              : startEditPrice(p)
+                          }
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#0f4c5c]/30 px-3 py-1.5 text-xs font-semibold text-[#0f4c5c] hover:bg-[#0f4c5c] hover:text-white"
+                        >
+                          <Pencil className="h-3.5 w-3.5" />
+                          Edit Price
+                        </button>
+                        <button
+                          onClick={() => deletePackage(p.id)}
+                          className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+                          title="Delete package"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {isEditing && (
+                      <div className="mt-3 flex flex-wrap items-end gap-2 border-t border-gray-100 pt-3">
+                        <div className="min-w-[160px] flex-1">
+                          <label className="mb-1 block text-[11px] font-semibold text-gray-600">
+                            Display Price (e.g. ₹ 24,999 or On Demand)
+                          </label>
+                          <input
+                            type="text"
+                            value={editPriceDisplay}
+                            onChange={(e) =>
+                              setEditPriceDisplay(e.target.value)
+                            }
+                            className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-xs focus:border-[#0f4c5c] focus:outline-none"
+                          />
+                        </div>
+                        <div className="w-40">
+                          <label className="mb-1 block text-[11px] font-semibold text-gray-600">
+                            Numeric Amount (₹)
+                          </label>
+                          <input
+                            type="number"
+                            value={editPriceAmount}
+                            onChange={(e) => setEditPriceAmount(e.target.value)}
+                            placeholder="e.g. 24999"
+                            className="w-full rounded-lg border border-gray-300 px-3 py-1.5 text-xs focus:border-[#0f4c5c] focus:outline-none"
+                          />
+                        </div>
+                        <button
+                          type="button"
+                          disabled={savingPrice}
+                          onClick={() => savePackagePrice(p.id)}
+                          className="inline-flex items-center gap-1 rounded-lg bg-[#e07a5f] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#c96449] disabled:opacity-60"
+                        >
+                          <Save className="h-3.5 w-3.5" />
+                          {savingPrice ? "Saving..." : "Save"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditingPkgId(null)}
+                          className="inline-flex items-center gap-1 rounded-lg border border-gray-300 px-3 py-1.5 text-xs font-medium text-gray-600 hover:bg-gray-50"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                          Cancel
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         )}
