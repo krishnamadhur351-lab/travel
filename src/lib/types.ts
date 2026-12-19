@@ -1,3 +1,9 @@
+export interface DestinationActivity {
+  title: string;
+  duration: string;
+  description: string;
+}
+
 export interface Destination {
   id: string;
   slug: string;
@@ -7,6 +13,7 @@ export interface Destination {
   description: string | null;
   image_url: string;
   activities_count: number;
+  activities?: DestinationActivity[];
   is_featured: boolean;
   display_order: number;
 }
