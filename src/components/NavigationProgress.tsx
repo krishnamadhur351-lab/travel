@@ -10,6 +10,7 @@ export function NavigationProgress() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
     setNavigating(false);
     setProgress(100);
     const t = setTimeout(() => setProgress(0), 250);
