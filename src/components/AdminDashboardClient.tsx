@@ -28,6 +28,7 @@ import {
   KeyRound,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { MediaUploadInput } from "@/components/MediaUploadInput";
 import type {
   BlogPost,
   Cruise,
@@ -873,11 +874,11 @@ export function AdminDashboardClient({
                     className="w-full rounded-lg border px-3 py-2 text-xs"
                   />
                 </div>
-                <input
-                  placeholder="Image URL"
+                <MediaUploadInput
+                  folder="packages"
                   value={pkgImage}
-                  onChange={(e) => setPkgImage(e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 text-xs"
+                  onChange={setPkgImage}
+                  label="Package Photo or Video"
                 />
                 <button
                   type="submit"
@@ -1009,11 +1010,11 @@ export function AdminDashboardClient({
                   onChange={(e) => setDestTagline(e.target.value)}
                   className="w-full rounded-lg border px-3 py-2 text-xs"
                 />
-                <input
-                  placeholder="Image URL"
+                <MediaUploadInput
+                  folder="destinations"
                   value={destImage}
-                  onChange={(e) => setDestImage(e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 text-xs"
+                  onChange={setDestImage}
+                  label="Destination Photo or Video"
                 />
                 <button
                   type="submit"
@@ -1088,11 +1089,11 @@ export function AdminDashboardClient({
                   onChange={(e) => setCruisePrice(e.target.value)}
                   className="w-full rounded-lg border px-3 py-2 text-xs"
                 />
-                <input
-                  placeholder="Image URL"
+                <MediaUploadInput
+                  folder="cruises"
                   value={cruiseImage}
-                  onChange={(e) => setCruiseImage(e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 text-xs"
+                  onChange={setCruiseImage}
+                  label="Cruise Photo or Video"
                 />
                 <button
                   type="submit"
@@ -1174,11 +1175,11 @@ export function AdminDashboardClient({
                   onChange={(e) => setHotelPrice(e.target.value)}
                   className="w-full rounded-lg border px-3 py-2 text-xs"
                 />
-                <input
-                  placeholder="Image URL"
+                <MediaUploadInput
+                  folder="hotels"
                   value={hotelImage}
-                  onChange={(e) => setHotelImage(e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 text-xs"
+                  onChange={setHotelImage}
+                  label="Hotel Photo or Video"
                 />
                 <button
                   type="submit"
@@ -1253,11 +1254,11 @@ export function AdminDashboardClient({
                   onChange={(e) => setVisaPrice(e.target.value)}
                   className="w-full rounded-lg border px-3 py-2 text-xs"
                 />
-                <input
-                  placeholder="Image URL"
+                <MediaUploadInput
+                  folder="visas"
                   value={visaImage}
-                  onChange={(e) => setVisaImage(e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 text-xs"
+                  onChange={setVisaImage}
+                  label="Visa Cover Photo or Video"
                 />
                 <button
                   type="submit"
@@ -1321,11 +1322,11 @@ export function AdminDashboardClient({
                   onChange={(e) => setBlogContent(e.target.value)}
                   className="w-full rounded-lg border px-3 py-2 text-xs"
                 />
-                <input
-                  placeholder="Cover Image URL"
+                <MediaUploadInput
+                  folder="blogs"
                   value={blogImage}
-                  onChange={(e) => setBlogImage(e.target.value)}
-                  className="w-full rounded-lg border px-3 py-2 text-xs"
+                  onChange={setBlogImage}
+                  label="Blog Cover Photo or Video"
                 />
                 <button
                   type="submit"
