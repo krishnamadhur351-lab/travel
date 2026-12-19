@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, Lock, Mail } from "lucide-react";
+import { ShieldCheck, Lock, Mail, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function AdminLoginPage() {
@@ -10,7 +10,22 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const checkExistingSession = async () => {
+      const supabase = createClient();
+      const {
+        data: { user },
+      } = await supabase.auth.getUser();
+      if (user?.app_metadata?.role === "admin") {
+        setRedirecting(true);
+        router.replace("/admin");
+      }
+    };
+    checkExistingSession();
+  }, [router]);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -27,27 +42,41 @@ export default function AdminLoginPage() {
         await supabase.auth.signOut();
         throw new Error("Access denied: this account does not have admin role.");
       }
-      router.push("/admin");
+      setRedirecting(true);
+      router.replace("/admin");
       router.refresh();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Login failed.");
-    } finally {
       setLoading(false);
     }
   };
 
+  const isBusy = loading || redirecting;
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-slate-100">
-      <div className="animate-modal-in w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
+      <div className="animate-modal-in relative w-full max-w-md overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-8 shadow-2xl">
+        {isBusy && (
+          <div className="absolute left-0 right-0 top-0 h-1 overflow-hidden bg-slate-800">
+            <div className="h-full w-2/3 animate-pulse bg-gradient-to-r from-indigo-500 via-sky-400 to-indigo-500" />
+          </div>
+        )}
+
         <div className="text-center">
           <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-lg">
-            <ShieldCheck className="h-6 w-6" />
+            {isBusy ? (
+              <Loader2 className="h-6 w-6 animate-spin" />
+            ) : (
+              <ShieldCheck className="h-6 w-6" />
+            )}
           </span>
           <h1 className="mt-4 text-2xl font-bold tracking-tight text-white">
             TRAVELO Admin Console
           </h1>
           <p className="mt-1 text-xs text-slate-400">
-            Restricted backend portal for authorized administrators
+            {redirecting
+              ? "Verified! Opening your Admin Console..."
+              : "Restricted backend portal for authorized administrators"}
           </p>
         </div>
 
@@ -60,11 +89,12 @@ export default function AdminLoginPage() {
               <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
               <input
                 required
+                disabled={isBusy}
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admintravelo@gmail.com"
-                className="w-full rounded-xl border border-slate-700 bg-slate-800 py-2.5 pl-9 pr-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none sm:text-sm"
+                className="w-full rounded-xl border border-slate-700 bg-slate-800 py-2.5 pl-9 pr-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 sm:text-sm"
               />
             </div>
           </div>
@@ -77,11 +107,12 @@ export default function AdminLoginPage() {
               <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-500" />
               <input
                 required
+                disabled={isBusy}
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-slate-700 bg-slate-800 py-2.5 pl-9 pr-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none sm:text-sm"
+                className="w-full rounded-xl border border-slate-700 bg-slate-800 py-2.5 pl-9 pr-3 text-base text-white placeholder:text-slate-500 focus:border-indigo-500 focus:outline-none disabled:opacity-60 sm:text-sm"
               />
             </div>
           </div>
@@ -94,10 +125,17 @@ export default function AdminLoginPage() {
 
           <button
             type="submit"
-            disabled={loading}
-            className="w-full rounded-xl bg-indigo-600 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:opacity-60"
+            disabled={isBusy}
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 py-3 text-sm font-semibold text-white transition hover:bg-indigo-500 disabled:cursor-not-allowed disabled:opacity-80"
           >
-            {loading ? "Authenticating..." : "Sign In to Console"}
+            {isBusy ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                {redirecting ? "Opening Console..." : "Signing In..."}
+              </>
+            ) : (
+              "Sign In to Console"
+            )}
           </button>
         </form>
       </div>

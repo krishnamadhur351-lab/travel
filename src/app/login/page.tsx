@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Mail, Lock, Compass } from "lucide-react";
+import { Mail, Lock, Compass, Loader2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export default function LoginPage() {
@@ -39,11 +39,10 @@ export default function LoginPage() {
         }
       }
 
-      router.push("/account");
+      router.replace("/account");
       router.refresh();
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "Could not sign in.");
-    } finally {
       setLoading(false);
     }
   };
@@ -107,9 +106,16 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-xl bg-[#0f4c5c] py-3 text-sm font-semibold text-white transition hover:bg-[#0a3642] disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0f4c5c] py-3 text-sm font-semibold text-white transition hover:bg-[#0a3642] disabled:opacity-80"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Signing in...
+              </>
+            ) : (
+              "Sign In"
+            )}
           </button>
         </form>
 
