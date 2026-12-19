@@ -597,39 +597,110 @@ export function AdminDashboardClient({
           </div>
         </header>
 
-        {/* Mobile Nav Drawer */}
-        {sidebarOpen && (
-          <div className="border-b border-slate-200 bg-slate-950 p-3 text-white lg:hidden">
-            <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-              {navItems.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      setTab(item.id);
-                      setSidebarOpen(false);
-                      setNotice("");
-                    }}
-                    className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-xs font-medium ${
-                      tab === item.id
-                        ? "bg-indigo-600 text-white"
-                        : "bg-slate-900 text-slate-300"
+        {/* Mobile Quick-Swipe Tab Bar */}
+        <div className="no-scrollbar flex flex-nowrap gap-1.5 overflow-x-auto border-b border-slate-200 bg-white px-4 py-2.5 lg:hidden">
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.id}
+                onClick={() => {
+                  setTab(item.id);
+                  setNotice("");
+                }}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                  tab === item.id
+                    ? "bg-indigo-600 text-white shadow-xs"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }`}
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {item.label}
+                {item.count !== undefined && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 text-[10px] ${
+                      tab === item.id ? "bg-white/20 text-white" : "bg-white text-slate-600"
                     }`}
                   >
-                    <Icon className="h-3.5 w-3.5 shrink-0" />
-                    <span className="truncate">{item.label}</span>
+                    {item.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Mobile Nav Drawer */}
+        {sidebarOpen && (
+          <div
+            onClick={() => setSidebarOpen(false)}
+            className="animate-fade-in fixed inset-0 z-50 flex justify-start bg-black/50 backdrop-blur-xs lg:hidden"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="animate-modal-in flex h-full w-72 max-w-[85vw] flex-col justify-between overflow-y-auto bg-slate-950 p-4 text-white shadow-2xl"
+            >
+              <div>
+                <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-400">
+                      TRAVELO
+                    </p>
+                    <p className="text-sm font-bold">Admin Console</p>
+                  </div>
+                  <button
+                    onClick={() => setSidebarOpen(false)}
+                    className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+                  >
+                    <X className="h-4 w-4" />
                   </button>
-                );
-              })}
+                </div>
+                <div className="mt-3 space-y-1">
+                  {navItems.map((item) => {
+                    const Icon = item.icon;
+                    return (
+                      <button
+                        key={item.id}
+                        onClick={() => {
+                          setTab(item.id);
+                          setSidebarOpen(false);
+                          setNotice("");
+                        }}
+                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium transition ${
+                          tab === item.id
+                            ? "bg-indigo-600 text-white"
+                            : "text-slate-300 hover:bg-slate-900"
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <Icon className="h-4 w-4 shrink-0" />
+                          <span>{item.label}</span>
+                        </span>
+                        {item.count !== undefined && (
+                          <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px]">
+                            {item.count}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <button
+                onClick={handleLogout}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-red-600/20 py-2.5 text-xs font-semibold text-red-300 hover:bg-red-600 hover:text-white"
+              >
+                <LogOut className="h-4 w-4" />
+                Sign Out
+              </button>
             </div>
           </div>
         )}
 
         {/* Content Body */}
-        <div className="flex-1 p-4 sm:p-6">
+        <div key={tab} className="animate-page-in flex-1 p-4 sm:p-6">
           {notice && (
-            <div className="mb-4 flex items-center justify-between rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-700">
+            <div className="animate-modal-in mb-4 flex items-center justify-between rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-semibold text-emerald-700">
               <span>{notice}</span>
               <button onClick={() => setNotice("")}>
                 <X className="h-4 w-4" />
@@ -639,7 +710,7 @@ export function AdminDashboardClient({
 
           {/* OVERVIEW */}
           {tab === "overview" && (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5">
               {navItems
                 .filter((n) => n.id !== "overview")
                 .map((item) => {
@@ -648,7 +719,7 @@ export function AdminDashboardClient({
                     <button
                       key={item.id}
                       onClick={() => setTab(item.id)}
-                      className="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-2xs transition hover:border-indigo-400 hover:shadow-md"
+                      className="rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-2xs transition duration-200 hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md sm:p-5"
                     >
                       <Icon className="h-6 w-6 text-indigo-600" />
                       <p className="mt-3 text-2xl font-bold text-slate-900">
