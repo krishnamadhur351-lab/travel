@@ -25,6 +25,7 @@ import {
   LayoutDashboard,
   ExternalLink,
   Menu,
+  KeyRound,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type {
@@ -56,7 +57,8 @@ type TabId =
   | "blogs"
   | "testimonials"
   | "users"
-  | "newsletter";
+  | "newsletter"
+  | "security";
 
 export function AdminDashboardClient({
   userEmail,
@@ -117,6 +119,10 @@ export function AdminDashboardClient({
   const [editPriceAmount, setEditPriceAmount] = useState("");
   const [savingPrice, setSavingPrice] = useState(false);
   const [notice, setNotice] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordError, setPasswordError] = useState("");
+  const [updatingPassword, setUpdatingPassword] = useState(false);
 
   // Destination create
   const [destName, setDestName] = useState("");
@@ -446,6 +452,30 @@ export function AdminDashboardClient({
     if (!error) setSubscribers((prev) => prev.filter((s) => s.id !== id));
   };
 
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordError("");
+    setNotice("");
+    if (newPassword.length < 6) {
+      setPasswordError("Password must be at least 6 characters.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPasswordError("Passwords do not match.");
+      return;
+    }
+    setUpdatingPassword(true);
+    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    setUpdatingPassword(false);
+    if (error) {
+      setPasswordError(error.message);
+      return;
+    }
+    setNewPassword("");
+    setConfirmPassword("");
+    setNotice("Admin password updated successfully!");
+  };
+
   const navItems: { id: TabId; label: string; count?: number; icon: React.ElementType }[] = [
     { id: "overview", label: "Dashboard Overview", icon: LayoutDashboard },
     { id: "enquiries", label: "Enquiries", count: enquiries.length, icon: MessageSquare },
@@ -458,6 +488,7 @@ export function AdminDashboardClient({
     { id: "testimonials", label: "Testimonials", count: testimonials.length, icon: Star },
     { id: "users", label: "Users", count: users.length, icon: Users },
     { id: "newsletter", label: "Newsletter", count: subscribers.length, icon: Mail },
+    { id: "security", label: "Change Password", icon: KeyRound },
   ];
 
   return (
@@ -1410,6 +1441,64 @@ export function AdminDashboardClient({
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* SECURITY / CHANGE PASSWORD */}
+          {tab === "security" && (
+            <div className="max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+              <div className="flex items-center gap-2 text-indigo-700">
+                <KeyRound className="h-5 w-5" />
+                <h3 className="text-base font-bold text-slate-900">
+                  Change Admin Password
+                </h3>
+              </div>
+              <p className="mt-1 text-xs text-slate-500">
+                Logged in as <strong>{userEmail}</strong>
+              </p>
+
+              <form onSubmit={handleChangePassword} className="mt-5 space-y-4">
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    New Password
+                  </label>
+                  <input
+                    required
+                    minLength={6}
+                    type="password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Minimum 6 characters"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
+                    Confirm New Password
+                  </label>
+                  <input
+                    required
+                    minLength={6}
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Re-enter new password"
+                    className="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none"
+                  />
+                </div>
+                {passwordError && (
+                  <p className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-600">
+                    {passwordError}
+                  </p>
+                )}
+                <button
+                  type="submit"
+                  disabled={updatingPassword}
+                  className="w-full rounded-xl bg-indigo-600 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
+                >
+                  {updatingPassword ? "Updating..." : "Update Password"}
+                </button>
+              </form>
             </div>
           )}
         </div>
