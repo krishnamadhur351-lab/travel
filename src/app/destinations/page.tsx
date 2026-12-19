@@ -11,7 +11,7 @@ export default async function DestinationsPage() {
 
   return (
     <div className="pt-16">
-      <div className="bg-[#0017b5] py-12 text-white">
+      <div className="bg-[#0f4c5c] py-12 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold sm:text-4xl">
             Explore All Destinations
@@ -38,14 +38,14 @@ export default async function DestinationsPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#fc893b]">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#e07a5f]">
                   {dest.country}
                 </span>
                 <h2 className="mt-0.5 text-xl font-bold">{dest.name}</h2>
                 <p className="text-xs text-white/80">
                   {dest.activities_count} Activities
                 </p>
-                <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/20 px-4 py-1.5 text-xs font-medium backdrop-blur-xs transition group-hover:bg-[#0017b5]">
+                <span className="mt-3 inline-flex items-center gap-1 rounded-full bg-white/20 px-4 py-1.5 text-xs font-medium backdrop-blur-xs transition group-hover:bg-[#0f4c5c]">
                   Explore <ChevronRight className="h-3.5 w-3.5" />
                 </span>
               </div>

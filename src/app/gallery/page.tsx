@@ -9,7 +9,7 @@ export default async function GalleryPage() {
 
   return (
     <div className="pt-16">
-      <div className="bg-[#0017b5] py-12 text-white">
+      <div className="bg-[#0f4c5c] py-12 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold sm:text-4xl">Travel Gallery</h1>
           <p className="mt-2 text-sm text-white/80">

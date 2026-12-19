@@ -37,17 +37,17 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-[85vh] items-center justify-center bg-[#f7f3ee] px-4 pt-16">
+    <div className="flex min-h-[85vh] items-center justify-center bg-[#faf7f2] px-4 pt-16">
       <div className="w-full max-w-md rounded-2xl border border-gray-200 bg-white p-8 shadow-xl">
         <div className="text-center">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0017b5] text-white">
+          <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#0f4c5c] text-white">
             <Lock className="h-5 w-5" />
           </span>
           <h1 className="mt-3 text-2xl font-bold text-[#1a1a1a]">
             Backend Access Portal
           </h1>
           <p className="mt-1 text-xs text-gray-500">
-            Sign in with your TravelCults administrator account
+            Sign in with your TRAVELO administrator account
           </p>
         </div>
 
@@ -63,8 +63,8 @@ export default function AdminLoginPage() {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@travelcults.com"
-                className="w-full rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm focus:border-[#0017b5] focus:outline-none"
+                placeholder="admin@TRAVELO.com"
+                className="w-full rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm focus:border-[#0f4c5c] focus:outline-none"
               />
             </div>
           </div>
@@ -81,7 +81,7 @@ export default function AdminLoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm focus:border-[#0017b5] focus:outline-none"
+                className="w-full rounded-lg border border-gray-300 py-2 pl-9 pr-3 text-sm focus:border-[#0f4c5c] focus:outline-none"
               />
             </div>
           </div>
@@ -95,7 +95,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#0017b5] py-2.5 text-sm font-semibold text-white transition hover:bg-[#00118a] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#0f4c5c] py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a3642] disabled:opacity-60"
           >
             {loading ? "Signing in..." : "Sign In to Admin Portal"}
           </button>

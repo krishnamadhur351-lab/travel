@@ -65,7 +65,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b pb-6">
         <div>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#fc893b]/15 px-3 py-1 text-xs font-semibold text-[#fc893b]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e07a5f]/15 px-3 py-1 text-xs font-semibold text-[#e07a5f]">
             <Clock className="h-3.5 w-3.5" />
             {pkg.duration_nights} Nights / {pkg.duration_days} Days
           </span>
@@ -73,7 +73,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
             {pkg.title}
           </h1>
           <p className="mt-1 flex items-center gap-1.5 text-sm text-gray-500">
-            <MapPin className="h-4 w-4 text-[#0017b5]" />
+            <MapPin className="h-4 w-4 text-[#0f4c5c]" />
             {pkg.location_label}
           </p>
         </div>
@@ -81,7 +81,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
         <div className="flex items-center gap-3">
           <a
             href={`https://wa.me/919958336902?text=${encodeURIComponent(
-              `Hi TravelCults, I am interested in ${pkg.title}`
+              `Hi TRAVELO, I am interested in ${pkg.title}`
             )}`}
             target="_blank"
             rel="noreferrer"
@@ -91,8 +91,8 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
             WhatsApp
           </a>
           <a
-            href="mailto:info@travelcults.com"
-            className="inline-flex items-center gap-2 rounded-full border border-[#0017b5] px-4 py-2 text-xs font-semibold text-[#0017b5] hover:bg-[#0017b5] hover:text-white"
+            href="mailto:info@TRAVELO.com"
+            className="inline-flex items-center gap-2 rounded-full border border-[#0f4c5c] px-4 py-2 text-xs font-semibold text-[#0f4c5c] hover:bg-[#0f4c5c] hover:text-white"
           >
             <Mail className="h-4 w-4" />
             Email Us
@@ -112,34 +112,34 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
           </div>
 
           {/* Tour Includes Bar */}
-          <div className="mt-6 flex flex-wrap items-center gap-6 rounded-2xl bg-[#f7f3ee] px-6 py-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#0017b5]">
+          <div className="mt-6 flex flex-wrap items-center gap-6 rounded-2xl bg-[#faf7f2] px-6 py-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#0f4c5c]">
               Tour Includes:
             </span>
             {pkg.includes_flight && (
               <span className="flex items-center gap-1.5 text-xs font-medium">
-                <Plane className="h-4 w-4 text-[#fc893b]" /> Flights
+                <Plane className="h-4 w-4 text-[#e07a5f]" /> Flights
               </span>
             )}
             {pkg.includes_hotel && (
               <span className="flex items-center gap-1.5 text-xs font-medium">
-                <Building2 className="h-4 w-4 text-[#fc893b]" /> Hotels
+                <Building2 className="h-4 w-4 text-[#e07a5f]" /> Hotels
               </span>
             )}
             {pkg.includes_meals && (
               <span className="flex items-center gap-1.5 text-xs font-medium">
-                <Utensils className="h-4 w-4 text-[#fc893b]" /> Meals
+                <Utensils className="h-4 w-4 text-[#e07a5f]" /> Meals
               </span>
             )}
             {pkg.includes_transfer && (
               <span className="flex items-center gap-1.5 text-xs font-medium">
-                <Car className="h-4 w-4 text-[#fc893b]" /> Transfers
+                <Car className="h-4 w-4 text-[#e07a5f]" /> Transfers
               </span>
             )}
           </div>
 
           {/* Navigation Tabs */}
-          <div className="mt-8 flex flex-wrap gap-2 rounded-xl bg-[#0017b5] p-2 text-white">
+          <div className="mt-8 flex flex-wrap gap-2 rounded-xl bg-[#0f4c5c] p-2 text-white">
             {[
               { id: "summary", label: "Summary" },
               { id: "itinerary", label: "Itinerary" },
@@ -155,7 +155,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
                 }
                 className={`rounded-lg px-4 py-2 text-xs font-semibold transition ${
                   activeTab === tab.id
-                    ? "bg-white text-[#0017b5]"
+                    ? "bg-white text-[#0f4c5c]"
                     : "text-white/85 hover:bg-white/10"
                 }`}
               >
@@ -183,9 +183,9 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
                 {pkg.itinerary.map((item) => (
                   <div
                     key={item.day}
-                    className="rounded-xl border border-gray-100 bg-[#f7f3ee]/60 p-4"
+                    className="rounded-xl border border-gray-100 bg-[#faf7f2]/60 p-4"
                   >
-                    <span className="inline-block rounded-full bg-[#0017b5] px-3 py-0.5 text-[11px] font-bold text-white">
+                    <span className="inline-block rounded-full bg-[#0f4c5c] px-3 py-0.5 text-[11px] font-bold text-white">
                       Day {item.day}
                     </span>
                     <h3 className="mt-2 text-sm font-bold text-[#1a1a1a]">
@@ -235,7 +235,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-gray-600">
                   {pkg.policy_terms ||
-                    "Standard TravelCults cancellation and rescheduling policy applies."}
+                    "Standard TRAVELO cancellation and rescheduling policy applies."}
                 </p>
               </div>
             )}
@@ -245,7 +245,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
         {/* Right Booking / Enquiry Form */}
         <aside className="lg:col-span-4">
           <div className="sticky top-24 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-lg">
-            <div className="bg-[#0017b5] px-6 py-4 text-white">
+            <div className="bg-[#0f4c5c] px-6 py-4 text-white">
               <span className="text-xs uppercase text-white/75">
                 Package Price
               </span>
@@ -274,7 +274,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
                   placeholder="Full Name *"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
                 />
                 <input
                   required
@@ -282,7 +282,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
                   placeholder="Email Address *"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
                 />
                 <input
                   required
@@ -290,26 +290,26 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
                   placeholder="Mobile No. *"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
                 />
                 <input
                   type="date"
                   value={travelDate}
                   onChange={(e) => setTravelDate(e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
                 />
                 <textarea
                   rows={3}
                   placeholder="Any customization requests..."
                   value={comments}
                   onChange={(e) => setComments(e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
                 />
                 {error && <p className="text-xs text-red-600">{error}</p>}
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-lg bg-[#fc893b] py-2.5 text-xs font-bold text-white transition hover:bg-[#e57326] disabled:opacity-60"
+                  className="w-full rounded-lg bg-[#e07a5f] py-2.5 text-xs font-bold text-white transition hover:bg-[#c96449] disabled:opacity-60"
                 >
                   {submitting ? "Sending..." : "Send Enquiry Now"}
                 </button>

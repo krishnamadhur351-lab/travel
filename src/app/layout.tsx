@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins, Italianno } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { UIProvider } from "@/components/UIProvider";
 import { Navbar } from "@/components/Navbar";
@@ -7,22 +7,22 @@ import { Footer } from "@/components/Footer";
 import { FloatingWidgets } from "@/components/FloatingWidgets";
 import { createClient } from "@/lib/supabase/server";
 
-const poppins = Poppins({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
 });
 
-const italianno = Italianno({
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-italianno",
+  weight: ["500", "600", "700"],
+  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
-  title: "TravelCults | Best Places to Visit, Holiday Packages, Visa & Cruises",
+  title: "TRAVELO | Bespoke Holidays, Cruises, Hotels & Visa Concierge",
   description:
-    "Explore curated domestic and international holiday packages, luxury cruises, hotels, and hassle-free visa services with TravelCults.",
+    "Discover handcrafted domestic and international journeys, luxury stays, cruises, and seamless visa assistance with TRAVELO.",
 };
 
 export default async function RootLayout({
@@ -40,9 +40,9 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${poppins.variable} ${italianno.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${playfair.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#1a1a1a]">
+      <body className="min-h-full flex flex-col bg-white text-[#182226]">
         <UIProvider destinations={destinations || []}>
           <Navbar />
           <main className="flex-1">{children}</main>

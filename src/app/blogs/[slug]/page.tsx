@@ -23,7 +23,7 @@ export default async function BlogDetailPage({
       <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
         <Link
           href="/blogs"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0017b5] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0f4c5c] hover:underline"
         >
           <ArrowLeft className="h-3.5 w-3.5" /> Back to Blogs
         </Link>
@@ -33,10 +33,10 @@ export default async function BlogDetailPage({
         </h1>
         <div className="mt-3 flex items-center gap-4 text-xs text-gray-500">
           <span className="flex items-center gap-1">
-            <User className="h-3.5 w-3.5 text-[#fc893b]" /> {blog.author}
+            <User className="h-3.5 w-3.5 text-[#e07a5f]" /> {blog.author}
           </span>
           <span className="flex items-center gap-1">
-            <Calendar className="h-3.5 w-3.5 text-[#fc893b]" />{" "}
+            <Calendar className="h-3.5 w-3.5 text-[#e07a5f]" />{" "}
             {blog.published_at}
           </span>
         </div>

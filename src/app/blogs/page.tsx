@@ -11,7 +11,7 @@ export default async function BlogsPage() {
 
   return (
     <div className="pt-16">
-      <div className="bg-[#0017b5] py-12 text-white">
+      <div className="bg-[#0f4c5c] py-12 text-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold sm:text-4xl">
             Travel Stories &amp; Guides
@@ -37,11 +37,11 @@ export default async function BlogsPage() {
                 className="h-56 w-full object-cover transition duration-500 group-hover:scale-105"
               />
               <div className="p-6">
-                <p className="flex items-center gap-1.5 text-xs font-medium text-[#fc893b]">
+                <p className="flex items-center gap-1.5 text-xs font-medium text-[#e07a5f]">
                   <Calendar className="h-3.5 w-3.5" />
                   {blog.published_at} · {blog.author}
                 </p>
-                <h2 className="mt-2 text-xl font-bold text-[#1a1a1a] group-hover:text-[#0017b5]">
+                <h2 className="mt-2 text-xl font-bold text-[#1a1a1a] group-hover:text-[#0f4c5c]">
                   {blog.title}
                 </h2>
                 <p className="mt-2 text-sm text-gray-600">{blog.excerpt}</p>

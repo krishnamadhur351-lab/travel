@@ -38,7 +38,7 @@ export default async function DestinationDetailPage({
         />
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <span className="inline-block rounded-full bg-[#fc893b] px-4 py-1 text-xs font-bold">
+            <span className="inline-block rounded-full bg-[#e07a5f] px-4 py-1 text-xs font-bold">
               {dest.activities_count} Activities
             </span>
             <h1 className="mt-3 text-4xl font-bold sm:text-5xl">
@@ -80,14 +80,14 @@ export default async function DestinationDetailPage({
                 />
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <span className="text-xs font-semibold text-[#0017b5]">
+                    <span className="text-xs font-semibold text-[#0f4c5c]">
                       {pkg.duration_nights} Nights / {pkg.duration_days} Days
                     </span>
                     <h4 className="mt-1 font-bold text-[#1a1a1a]">
                       {pkg.title}
                     </h4>
                     <p className="mt-1 flex items-center gap-1 text-xs text-gray-500">
-                      <MapPin className="h-3.5 w-3.5 text-[#fc893b]" />
+                      <MapPin className="h-3.5 w-3.5 text-[#e07a5f]" />
                       {pkg.location_label}
                     </p>
                   </div>
@@ -97,7 +97,7 @@ export default async function DestinationDetailPage({
                     </span>
                     <Link
                       href={`/packages/${pkg.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0017b5] hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0f4c5c] hover:underline"
                     >
                       Explore <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -107,12 +107,12 @@ export default async function DestinationDetailPage({
             ))}
           </div>
         ) : (
-          <div className="mt-4 rounded-xl bg-[#f7f3ee] p-6 text-sm text-gray-700">
+          <div className="mt-4 rounded-xl bg-[#faf7f2] p-6 text-sm text-gray-700">
             Custom {dest.name} packages are tailored on demand — use the form
             above or{" "}
             <Link
               href="/packages"
-              className="font-semibold text-[#0017b5] underline"
+              className="font-semibold text-[#0f4c5c] underline"
             >
               browse all packages
             </Link>

@@ -33,7 +33,7 @@ export default function ContactUsPage() {
 
   return (
     <div className="pt-16">
-      <div className="bg-[#0017b5] py-12 text-white">
+      <div className="bg-[#0f4c5c] py-12 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold sm:text-4xl">Contact Us</h1>
           <p className="mt-2 text-sm text-white/80">
@@ -44,26 +44,26 @@ export default function ContactUsPage() {
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8">
         <div className="space-y-6">
-          <div className="rounded-2xl bg-[#f7f3ee] p-6">
-            <h2 className="font-bold text-[#0017b5]">Delhi Office</h2>
+          <div className="rounded-2xl bg-[#faf7f2] p-6">
+            <h2 className="font-bold text-[#0f4c5c]">Delhi Office</h2>
             <p className="mt-2 flex items-start gap-2 text-sm text-gray-700">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#fc893b]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e07a5f]" />
               G-32, Block G, Lajpat Nagar II, Lajpat Nagar, New Delhi - 110024
             </p>
           </div>
-          <div className="rounded-2xl bg-[#f7f3ee] p-6">
-            <h2 className="font-bold text-[#0017b5]">Vietnam Office</h2>
+          <div className="rounded-2xl bg-[#faf7f2] p-6">
+            <h2 className="font-bold text-[#0f4c5c]">Vietnam Office</h2>
             <p className="mt-2 flex items-start gap-2 text-sm text-gray-700">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#fc893b]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e07a5f]" />
               12 P. Hàng Vai, Hàng Bo, Hoàn Kiem, Hà Noi, Vietnam
             </p>
           </div>
           <div className="rounded-2xl border border-gray-200 p-6">
             <p className="flex items-center gap-2 text-sm font-semibold">
-              <Phone className="h-4 w-4 text-[#0017b5]" /> +91 9958336902
+              <Phone className="h-4 w-4 text-[#0f4c5c]" /> +91 9958336902
             </p>
             <p className="mt-2 flex items-center gap-2 text-sm text-gray-600">
-              <Mail className="h-4 w-4 text-[#0017b5]" /> info@travelcults.com
+              <Mail className="h-4 w-4 text-[#0f4c5c]" /> info@TRAVELO.com
             </p>
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function ContactUsPage() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-lg bg-[#0017b5] py-3 text-sm font-semibold text-white hover:bg-[#00118a]"
+                className="w-full rounded-lg bg-[#0f4c5c] py-3 text-sm font-semibold text-white hover:bg-[#0a3642]"
               >
                 {submitting ? "Sending..." : "Submit"}
               </button>

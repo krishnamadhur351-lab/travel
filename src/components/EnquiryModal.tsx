@@ -88,7 +88,7 @@ export function EnquiryModal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
       <div className="relative max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-[#0017b5] px-6 py-4 text-white">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-[#0f4c5c] px-6 py-4 text-white">
           <div>
             <h2 className="text-lg font-semibold">
               {defaults?.referenceTitle
@@ -116,12 +116,12 @@ export function EnquiryModal({
               Enquiry Received!
             </h3>
             <p className="mt-2 max-w-md text-sm text-gray-600">
-              Thank you for contacting TravelCults. Our travel specialist will
+              Thank you for contacting TRAVELO. Our travel specialist will
               reach out shortly with a customized itinerary and best quote.
             </p>
             <button
               onClick={onClose}
-              className="mt-6 rounded-full bg-[#0017b5] px-8 py-2.5 text-sm font-medium text-white transition hover:bg-[#00118a]"
+              className="mt-6 rounded-full bg-[#0f4c5c] px-8 py-2.5 text-sm font-medium text-white transition hover:bg-[#0a3642]"
             >
               Done
             </button>
@@ -129,7 +129,7 @@ export function EnquiryModal({
         ) : (
           <form onSubmit={handleSubmit} className="space-y-6 p-6">
             <div>
-              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#0017b5]">
+              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#0f4c5c]">
                 <MapPin className="h-4 w-4" />
                 Destination and Duration
               </h3>
@@ -141,7 +141,7 @@ export function EnquiryModal({
                   <select
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   >
                     <option value="">Select Destination</option>
                     {destinations.map((d) => (
@@ -163,7 +163,7 @@ export function EnquiryModal({
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
               </div>
@@ -179,7 +179,7 @@ export function EnquiryModal({
                     max={30}
                     value={nights}
                     onChange={(e) => setNights(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -192,7 +192,7 @@ export function EnquiryModal({
                     max={50}
                     value={adults}
                     onChange={(e) => setAdults(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -205,14 +205,14 @@ export function EnquiryModal({
                     max={20}
                     value={children}
                     onChange={(e) => setChildren(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
             <div className="border-t pt-5">
-              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#0017b5]">
+              <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-[#0f4c5c]">
                 <Users className="h-4 w-4" />
                 Guest Details
               </h3>
@@ -227,7 +227,7 @@ export function EnquiryModal({
                     placeholder="Enter your name"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
                 <div>
@@ -240,7 +240,7 @@ export function EnquiryModal({
                     placeholder="you@example.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
               </div>
@@ -253,7 +253,7 @@ export function EnquiryModal({
                   <select
                     value={countryCode}
                     onChange={(e) => setCountryCode(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   >
                     <option value="+91">+91 (India)</option>
                     <option value="+971">+971 (UAE)</option>
@@ -272,7 +272,7 @@ export function EnquiryModal({
                     placeholder="9958336902"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
               </div>
@@ -286,7 +286,7 @@ export function EnquiryModal({
                   placeholder="Hotel category, flight preferences, special occasion..."
                   value={comments}
                   onChange={(e) => setComments(e.target.value)}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                  className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                 />
               </div>
 
@@ -336,7 +336,7 @@ export function EnquiryModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="rounded-lg bg-[#0017b5] px-8 py-2.5 text-sm font-semibold text-white transition hover:bg-[#00118a] disabled:opacity-60"
+                className="rounded-lg bg-[#0f4c5c] px-8 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a3642] disabled:opacity-60"
               >
                 {submitting ? "Submitting..." : "Submit"}
               </button>

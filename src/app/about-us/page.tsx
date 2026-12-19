@@ -4,14 +4,14 @@ import { ShieldCheck, Globe, Headphones, Award } from "lucide-react";
 export default function AboutUsPage() {
   return (
     <div className="pt-16">
-      <div className="bg-[#0017b5] py-14 text-white">
+      <div className="bg-[#0f4c5c] py-14 text-white">
         <div className="mx-auto max-w-5xl px-4 text-center sm:px-6">
-          <span className="font-script text-4xl text-[#fc893b]">About Us</span>
+          <span className="font-script text-4xl text-[#e07a5f]">About Us</span>
           <h1 className="mt-1 text-3xl font-bold sm:text-4xl">
             We Help You Planning Your Journey
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-white/85">
-            TravelCults is a full-service travel agency crafting bespoke
+            TRAVELO is a full-service travel agency crafting bespoke
             holidays, honeymoons, cruises, hotel stays, and global visa
             solutions from New Delhi and Hanoi.
           </p>
@@ -32,7 +32,7 @@ export default function AboutUsPage() {
                 key={item.title}
                 className="rounded-2xl border border-gray-200 bg-white p-6 text-center shadow-xs"
               >
-                <Icon className="mx-auto h-8 w-8 text-[#0017b5]" />
+                <Icon className="mx-auto h-8 w-8 text-[#0f4c5c]" />
                 <h2 className="mt-3 font-bold text-[#1a1a1a]">{item.title}</h2>
                 <p className="mt-1 text-xs text-gray-600">{item.desc}</p>
               </div>
@@ -43,7 +43,7 @@ export default function AboutUsPage() {
         <div className="mt-12 text-center">
           <Link
             href="/packages"
-            className="rounded-full bg-[#fc893b] px-8 py-3 text-sm font-semibold text-white hover:bg-[#e57326]"
+            className="rounded-full bg-[#e07a5f] px-8 py-3 text-sm font-semibold text-white hover:bg-[#c96449]"
           >
             Explore Holiday Packages
           </Link>

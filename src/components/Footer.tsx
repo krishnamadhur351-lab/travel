@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Phone, MapPin, CheckCircle2 } from "lucide-react";
+import { Phone, MapPin, CheckCircle2, Compass } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 export function Footer() {
@@ -32,38 +32,47 @@ export function Footer() {
   };
 
   return (
-    <footer id="footer" className="bg-topo-blue text-white">
+    <footer id="footer" className="bg-[#0a2e38] text-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        {/* Top 4-column row */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Newsletter */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white/90">
-              GET UPDATES &amp; MORE
-            </h4>
-            <p className="mt-3 text-xs leading-relaxed text-white/80">
-              Subscribe to the free newsletter and get best discount on your
-              next booking.
+          {/* Brand + Newsletter */}
+          <div className="lg:col-span-2">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0f4c5c]">
+                <Compass className="h-5 w-5 text-[#f4a261]" />
+              </span>
+              <span className="font-display text-2xl font-bold tracking-wider">
+                TRAVEL<span className="text-[#e07a5f]">O</span>
+              </span>
+            </div>
+            <p className="mt-3 max-w-md text-xs leading-relaxed text-white/75">
+              Handcrafted holidays, luxury ocean cruises, curated boutique
+              hotels, and express visa assistance—backed by 24/7 concierge
+              support.
             </p>
+
             {subscribed ? (
-              <div className="mt-4 flex items-center gap-2 rounded-lg bg-white/10 px-3 py-2.5 text-xs text-emerald-300">
+              <div className="mt-5 inline-flex items-center gap-2 rounded-xl bg-white/10 px-4 py-2.5 text-xs text-emerald-300">
                 <CheckCircle2 className="h-4 w-4 shrink-0" />
-                Subscribed! Watch your inbox for deals.
+                Subscribed! Watch your inbox for curated travel deals.
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="mt-4 flex">
+              <form
+                onSubmit={handleSubscribe}
+                className="mt-5 flex max-w-md overflow-hidden rounded-full bg-white p-1"
+              >
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your Mail"
-                  className="w-full rounded-l-lg bg-white px-3 py-2.5 text-xs text-[#1a1a1a] focus:outline-none"
+                  placeholder="Enter your email for exclusive deals..."
+                  className="w-full px-4 py-2 text-xs text-[#182226] focus:outline-none"
                 />
                 <button
                   type="submit"
                   disabled={loading}
-                  className="shrink-0 rounded-r-lg bg-[#fc893b] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#e57326]"
+                  className="shrink-0 rounded-full bg-[#e07a5f] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#c96449]"
                 >
                   {loading ? "..." : "Subscribe"}
                 </button>
@@ -72,126 +81,115 @@ export function Footer() {
             {err && <p className="mt-1 text-xs text-red-300">{err}</p>}
           </div>
 
-          {/* Customer Support */}
+          {/* Explore */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white/90">
-              CUSTOMER SUPPORT
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#f4a261]">
+              Explore
             </h4>
-            <p className="mt-3 text-xs leading-relaxed text-white/80">
-              Get in touch with your accommodation &amp; travel provider.
-            </p>
-            <a
-              href="tel:+919958336902"
-              className="mt-4 inline-flex items-center gap-2 text-base font-bold text-[#fc893b] hover:underline"
-            >
-              <Phone className="h-4 w-4" />
-              +91 9958336902
-            </a>
-          </div>
-
-          {/* Home Page Links */}
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white/90">
-              HOME PAGE
-            </h4>
-            <ul className="mt-3 space-y-2 text-xs text-white/85">
+            <ul className="mt-3 space-y-2 text-xs text-white/80">
               <li>
-                <Link href="/" className="hover:text-[#fc893b]">
-                  Home
+                <Link href="/destinations" className="hover:text-[#e07a5f]">
+                  Destinations
                 </Link>
               </li>
               <li>
-                <Link href="/blogs" className="hover:text-[#fc893b]">
-                  Blogs
+                <Link href="/packages" className="hover:text-[#e07a5f]">
+                  Holiday Packages
                 </Link>
               </li>
               <li>
-                <Link href="/about-us" className="hover:text-[#fc893b]">
-                  About us
+                <Link href="/visa" className="hover:text-[#e07a5f]">
+                  Visa Assistance
                 </Link>
               </li>
               <li>
-                <Link href="/contact-us" className="hover:text-[#fc893b]">
-                  Contact us
+                <Link href="/cruise" className="hover:text-[#e07a5f]">
+                  Luxury Cruises
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:text-[#fc893b]">
-                  Admin Portal
+                <Link href="/hotels" className="hover:text-[#e07a5f]">
+                  Hotels &amp; Resorts
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Follow Us & Payment Badges */}
+          {/* Company & Support */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white/90">
-              FOLLOW US
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#f4a261]">
+              Support &amp; Portal
             </h4>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              {[
-                { label: "f", name: "Facebook", href: "https://facebook.com" },
-                { label: "in", name: "LinkedIn", href: "https://linkedin.com" },
-                { label: "G+", name: "Google", href: "https://google.com" },
-                { label: "X", name: "X", href: "https://x.com" },
-                { label: "IG", name: "Instagram", href: "https://instagram.com" },
-              ].map((s) => (
-                <a
-                  key={s.name}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={s.name}
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-xs font-bold text-[#0017b5] transition hover:bg-[#fc893b] hover:text-white"
+            <ul className="mt-3 space-y-2 text-xs text-white/80">
+              <li>
+                <Link href="/about-us" className="hover:text-[#e07a5f]">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/blogs" className="hover:text-[#e07a5f]">
+                  Travel Journal
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact-us" className="hover:text-[#e07a5f]">
+                  Contact Us
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/refund-cancellation"
+                  className="hover:text-[#e07a5f]"
                 >
-                  {s.label}
-                </a>
-              ))}
+                  Refund Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin" className="hover:text-[#e07a5f]">
+                  Admin Portal
+                </Link>
+              </li>
+            </ul>
+            <a
+              href="tel:+919958336902"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#f4a261] hover:underline"
+            >
+              <Phone className="h-4 w-4" />
+              +91 9958336902
+            </a>
+          </div>
+        </div>
+
+        {/* Offices */}
+        <div className="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 text-xs text-white/75 md:grid-cols-2">
+          <div className="flex items-start gap-2.5">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e07a5f]" />
+            <div>
+              <p className="font-semibold text-white">New Delhi Studio</p>
+              <p>G-32, Block G, Lajpat Nagar II, New Delhi - 110024</p>
             </div>
-            <div className="mt-5 flex flex-wrap gap-1.5">
-              {["AMEX", "Apple Pay", "G Pay", "Mastercard", "Shop Pay", "VISA"].map(
-                (badge) => (
-                  <span
-                    key={badge}
-                    className="rounded bg-white px-2 py-1 text-[10px] font-bold text-[#0017b5]"
-                  >
-                    {badge}
-                  </span>
-                )
-              )}
+          </div>
+          <div className="flex items-start gap-2.5">
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e07a5f]" />
+            <div>
+              <p className="font-semibold text-white">Hanoi Desk</p>
+              <p>12 P. Hàng Vai, Hàng Bo, Hoàn Kiem, Hà Noi, Vietnam</p>
             </div>
           </div>
         </div>
 
-        {/* Addresses */}
-        <div className="mt-12 border-t border-white/20 pt-8">
-          <h5 className="text-sm font-bold text-[#fc893b]">Connect with us</h5>
-          <div className="mt-4 grid grid-cols-1 gap-6 text-xs text-white/85 md:grid-cols-2">
-            <div className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#fc893b]" />
-              <div>
-                <p className="font-semibold text-white">Vietnam Address</p>
-                <p className="mt-0.5">
-                  12 P. Hàng Vai, Hàng Bo, Hoàn Kiem, Hà Noi, Vietnam
-                </p>
-              </div>
-            </div>
-            <div className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#fc893b]" />
-              <div>
-                <p className="font-semibold text-white">Delhi Address</p>
-                <p className="mt-0.5">
-                  G-32, Block G, Lajpat Nagar II, Lajpat Nagar, New Delhi -
-                  110024
-                </p>
-              </div>
-            </div>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/60">
+          <p>Copyright © 2026 TRAVELO | All Rights Reserved</p>
+          <div className="flex flex-wrap gap-1.5">
+            {["VISA", "Mastercard", "AMEX", "G Pay", "Apple Pay"].map((b) => (
+              <span
+                key={b}
+                className="rounded bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-white/85"
+              >
+                {b}
+              </span>
+            ))}
           </div>
-        </div>
-
-        {/* Copyright */}
-        <div className="mt-8 border-t border-white/15 pt-6 text-center text-xs text-white/75">
-          Copyright © 2026 TravelCults | All Rights Reserved
         </div>
       </div>
     </footer>

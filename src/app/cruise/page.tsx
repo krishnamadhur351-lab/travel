@@ -32,10 +32,10 @@ export default function CruisePage() {
 
   return (
     <div className="pt-16">
-      <section className="bg-[#0017b5] py-14 text-white">
+      <section className="bg-[#0f4c5c] py-14 text-white">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-1 text-xs font-semibold">
-            <Ship className="h-3.5 w-3.5 text-[#fc893b]" />
+            <Ship className="h-3.5 w-3.5 text-[#e07a5f]" />
             Luxury Ocean &amp; River Cruises
           </span>
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl">
@@ -71,13 +71,13 @@ export default function CruisePage() {
                 />
                 <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
-                    <span className="text-xs font-semibold text-[#fc893b]">
+                    <span className="text-xs font-semibold text-[#e07a5f]">
                       {cruise.duration_label}
                     </span>
                     <h2 className="mt-1 text-lg font-bold text-[#1a1a1a]">
                       {cruise.name}
                     </h2>
-                    <p className="mt-1 text-xs font-medium text-[#0017b5]">
+                    <p className="mt-1 text-xs font-medium text-[#0f4c5c]">
                       {cruise.route}
                     </p>
                     <p className="mt-2 text-xs text-gray-600">
@@ -105,7 +105,7 @@ export default function CruisePage() {
                           destination: cruise.route,
                         })
                       }
-                      className="rounded-full bg-[#0017b5] px-4 py-2 text-xs font-semibold text-white hover:bg-[#00118a]"
+                      className="rounded-full bg-[#0f4c5c] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0a3642]"
                     >
                       Enquiry Now
                     </button>

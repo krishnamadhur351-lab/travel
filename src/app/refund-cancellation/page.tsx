@@ -1,7 +1,7 @@
 export default function RefundCancellationPage() {
   return (
     <div className="pt-16">
-      <div className="bg-[#0017b5] py-12 text-white">
+      <div className="bg-[#0f4c5c] py-12 text-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <h1 className="text-3xl font-bold">Refund &amp; Cancellation Policy</h1>
         </div>

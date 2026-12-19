@@ -1,6 +1,6 @@
-# TravelCults — Travel Agency & Booking Platform
+# TRAVELO — Travel Agency & Booking Platform
 
-A full-stack travel agency website and backend admin portal inspired by [travelcults.com](https://travelcults.com/), built with **Next.js (App Router)**, **Tailwind CSS**, **Supabase**, and **Vercel**.
+A full-stack travel agency website and backend admin portal inspired by [TRAVELO.com](https://TRAVELO.com/), built with **Next.js (App Router)**, **Tailwind CSS**, **Supabase**, and **Vercel**.
 
 ## Features
 

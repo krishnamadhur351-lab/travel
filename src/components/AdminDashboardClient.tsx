@@ -185,13 +185,13 @@ export function AdminDashboardClient({
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f3ee] pt-16">
+    <div className="min-h-screen bg-[#faf7f2] pt-16">
       {/* Top Bar */}
-      <div className="bg-[#0017b5] py-8 text-white">
+      <div className="bg-[#0f4c5c] py-8 text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
           <div>
             <h1 className="text-2xl font-bold sm:text-3xl">
-              TravelCults Backend Access Portal
+              TRAVELO Backend Access Portal
             </h1>
             <p className="mt-1 text-xs text-white/80">
               Signed in as {userEmail}
@@ -199,7 +199,7 @@ export function AdminDashboardClient({
           </div>
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-[#fc893b]"
+            className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-semibold text-white hover:bg-[#e07a5f]"
           >
             <LogOut className="h-4 w-4" />
             Sign Out
@@ -224,7 +224,7 @@ export function AdminDashboardClient({
                 onClick={() => setTab(item.id as typeof tab)}
                 className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
                   tab === item.id
-                    ? "bg-[#0017b5] text-white shadow"
+                    ? "bg-[#0f4c5c] text-white shadow"
                     : "bg-white text-gray-700 hover:bg-gray-100"
                 }`}
               >
@@ -250,11 +250,11 @@ export function AdminDashboardClient({
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-[#0017b5]/10 px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#0017b5]">
+                      <span className="rounded-full bg-[#0f4c5c]/10 px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#0f4c5c]">
                         {enq.enquiry_type}
                       </span>
                       {enq.reference_title && (
-                        <span className="text-xs font-semibold text-[#fc893b]">
+                        <span className="text-xs font-semibold text-[#e07a5f]">
                           {enq.reference_title}
                         </span>
                       )}
@@ -316,7 +316,7 @@ export function AdminDashboardClient({
               onSubmit={addPackage}
               className="space-y-3 rounded-2xl bg-white p-5 shadow-xs lg:col-span-4 lg:self-start"
             >
-              <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#0017b5]">
+              <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#0f4c5c]">
                 <Plus className="h-4 w-4" /> Add New Package
               </h2>
               <input
@@ -369,7 +369,7 @@ export function AdminDashboardClient({
               />
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#0017b5] py-2 text-xs font-semibold text-white"
+                className="w-full rounded-lg bg-[#0f4c5c] py-2 text-xs font-semibold text-white"
               >
                 Create Package
               </button>
@@ -414,7 +414,7 @@ export function AdminDashboardClient({
               onSubmit={addDestination}
               className="space-y-3 rounded-2xl bg-white p-5 shadow-xs lg:col-span-4 lg:self-start"
             >
-              <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#0017b5]">
+              <h2 className="flex items-center gap-1.5 text-sm font-bold text-[#0f4c5c]">
                 <Plus className="h-4 w-4" /> Add Destination
               </h2>
               <input
@@ -445,7 +445,7 @@ export function AdminDashboardClient({
               />
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#0017b5] py-2 text-xs font-semibold text-white"
+                className="w-full rounded-lg bg-[#0f4c5c] py-2 text-xs font-semibold text-white"
               >
                 Add Destination
               </button>
@@ -491,7 +491,7 @@ export function AdminDashboardClient({
                 <div className="max-w-2xl">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-sm">{t.name}</span>
-                    <span className="text-xs text-[#fc893b]">
+                    <span className="text-xs text-[#e07a5f]">
                       {"★".repeat(t.rating)}
                     </span>
                     <span
@@ -511,7 +511,7 @@ export function AdminDashboardClient({
                     onClick={() =>
                       toggleTestimonialApproval(t.id, t.is_approved)
                     }
-                    className="inline-flex items-center gap-1 rounded-lg bg-[#0017b5] px-3 py-1.5 text-xs font-semibold text-white"
+                    className="inline-flex items-center gap-1 rounded-lg bg-[#0f4c5c] px-3 py-1.5 text-xs font-semibold text-white"
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     {t.is_approved ? "Hide" : "Approve"}
@@ -531,7 +531,7 @@ export function AdminDashboardClient({
         {/* NEWSLETTER TAB */}
         {tab === "newsletter" && (
           <div className="mt-6 rounded-2xl bg-white p-5 shadow-xs">
-            <h2 className="text-sm font-bold text-[#0017b5]">
+            <h2 className="text-sm font-bold text-[#0f4c5c]">
               Newsletter Subscribers
             </h2>
             <ul className="mt-3 divide-y text-xs">

@@ -8,17 +8,17 @@ export default function PayNowPage() {
   const { openEnquiry } = useUI();
   return (
     <div className="pt-16">
-      <div className="bg-[#0017b5] py-12 text-white">
+      <div className="bg-[#0f4c5c] py-12 text-white">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <h1 className="text-3xl font-bold">Pay Now</h1>
           <p className="mt-2 text-sm text-white/80">
-            Secure payment options for confirmed TravelCults bookings.
+            Secure payment options for confirmed TRAVELO bookings.
           </p>
         </div>
       </div>
       <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
         <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-md">
-          <CreditCard className="mx-auto h-12 w-12 text-[#0017b5]" />
+          <CreditCard className="mx-auto h-12 w-12 text-[#0f4c5c]" />
           <h2 className="mt-3 text-xl font-bold">Request Payment Link</h2>
           <p className="mt-2 text-sm text-gray-600">
             Supported methods: UPI, Visa, Mastercard, AMEX, Apple Pay, Google
@@ -35,7 +35,7 @@ export default function PayNowPage() {
                   referenceTitle: "Payment Link Request",
                 })
               }
-              className="rounded-full bg-[#fc893b] px-8 py-3 text-sm font-semibold text-white hover:bg-[#e57326]"
+              className="rounded-full bg-[#e07a5f] px-8 py-3 text-sm font-semibold text-white hover:bg-[#c96449]"
             >
               Request Official Payment Link
             </button>

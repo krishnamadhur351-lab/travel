@@ -67,23 +67,23 @@ export function FeedbackModal({
 
         <div className="grid grid-cols-1 md:grid-cols-5">
           {/* Left sidebar */}
-          <div className="bg-[#f7f3ee] p-6 md:col-span-2">
-            <h3 className="text-lg font-bold text-[#0017b5]">How It Works</h3>
+          <div className="bg-[#faf7f2] p-6 md:col-span-2">
+            <h3 className="text-lg font-bold text-[#0f4c5c]">How It Works</h3>
             <ol className="mt-4 space-y-3 text-xs text-gray-700">
               <li className="flex gap-2">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0017b5] text-[11px] font-bold text-white">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0f4c5c] text-[11px] font-bold text-white">
                   1
                 </span>
                 Share your travel experience with our team and fellow travelers.
               </li>
               <li className="flex gap-2">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0017b5] text-[11px] font-bold text-white">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0f4c5c] text-[11px] font-bold text-white">
                   2
                 </span>
                 Our quality team reviews every feedback submission.
               </li>
               <li className="flex gap-2">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0017b5] text-[11px] font-bold text-white">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#0f4c5c] text-[11px] font-bold text-white">
                   3
                 </span>
                 Approved reviews are featured on our homepage!
@@ -92,19 +92,19 @@ export function FeedbackModal({
 
             <div className="mt-6 grid grid-cols-2 gap-3 border-t border-gray-200 pt-5 text-[11px] font-medium text-gray-700">
               <div className="flex flex-col items-center rounded-lg bg-white p-2.5 text-center shadow-xs">
-                <ShieldCheck className="mb-1 h-5 w-5 text-[#0017b5]" />
+                <ShieldCheck className="mb-1 h-5 w-5 text-[#0f4c5c]" />
                 Lowest Price Guarantee
               </div>
               <div className="flex flex-col items-center rounded-lg bg-white p-2.5 text-center shadow-xs">
-                <Clock className="mb-1 h-5 w-5 text-[#0017b5]" />
+                <Clock className="mb-1 h-5 w-5 text-[#0f4c5c]" />
                 Fast Secured Bookings
               </div>
               <div className="flex flex-col items-center rounded-lg bg-white p-2.5 text-center shadow-xs">
-                <Headphones className="mb-1 h-5 w-5 text-[#0017b5]" />
+                <Headphones className="mb-1 h-5 w-5 text-[#0f4c5c]" />
                 24 * 7 Support
               </div>
               <div className="flex flex-col items-center rounded-lg bg-white p-2.5 text-center shadow-xs">
-                <Sparkles className="mb-1 h-5 w-5 text-[#fc893b]" />
+                <Sparkles className="mb-1 h-5 w-5 text-[#e07a5f]" />
                 Enjoy Exciting Deals
               </div>
             </div>
@@ -127,7 +127,7 @@ export function FeedbackModal({
                     setSubmitted(false);
                     onClose();
                   }}
-                  className="mt-5 rounded-full bg-[#0017b5] px-6 py-2 text-xs font-semibold text-white"
+                  className="mt-5 rounded-full bg-[#0f4c5c] px-6 py-2 text-xs font-semibold text-white"
                 >
                   Close
                 </button>
@@ -147,7 +147,7 @@ export function FeedbackModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -161,7 +161,7 @@ export function FeedbackModal({
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -173,7 +173,7 @@ export function FeedbackModal({
                       value={mobile}
                       onChange={(e) => setMobile(e.target.value)}
                       placeholder="+91 ..."
-                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                      className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -209,15 +209,15 @@ export function FeedbackModal({
                     rows={3}
                     value={review}
                     onChange={(e) => setReview(e.target.value)}
-                    placeholder="Tell us about your journey with TravelCults..."
-                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0017b5] focus:outline-none"
+                    placeholder="Tell us about your journey with TRAVELO..."
+                    className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm focus:border-[#0f4c5c] focus:outline-none"
                   />
                 </div>
                 {error && <p className="text-xs text-red-600">{error}</p>}
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full rounded-lg bg-[#0017b5] py-2.5 text-sm font-semibold text-white transition hover:bg-[#00118a] disabled:opacity-60"
+                  className="w-full rounded-lg bg-[#0f4c5c] py-2.5 text-sm font-semibold text-white transition hover:bg-[#0a3642] disabled:opacity-60"
                 >
                   {submitting ? "Submitting..." : "Submit"}
                 </button>

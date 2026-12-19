@@ -9,7 +9,7 @@ export default function TransfersPage() {
 
   return (
     <div className="pt-16">
-      <div className="bg-[#0017b5] py-12 text-white">
+      <div className="bg-[#0f4c5c] py-12 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl font-bold sm:text-4xl">
             Airport &amp; Intercity Transfers
@@ -29,7 +29,7 @@ export default function TransfersPage() {
           const Icon = item.icon;
           return (
             <div key={item.title} className="rounded-2xl border p-6 shadow-xs">
-              <Icon className="h-8 w-8 text-[#0017b5]" />
+              <Icon className="h-8 w-8 text-[#0f4c5c]" />
               <h2 className="mt-3 font-bold">{item.title}</h2>
               <p className="mt-1 text-xs text-gray-600">{item.desc}</p>
               <button
@@ -39,7 +39,7 @@ export default function TransfersPage() {
                     referenceTitle: item.title,
                   })
                 }
-                className="mt-4 rounded-full bg-[#fc893b] px-4 py-2 text-xs font-semibold text-white"
+                className="mt-4 rounded-full bg-[#e07a5f] px-4 py-2 text-xs font-semibold text-white"
               >
                 Book Transfer
               </button>

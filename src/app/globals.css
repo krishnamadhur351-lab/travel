@@ -1,13 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --primary-color: #0017b5;
-  --primary-hover: #00118a;
-  --secondary-color: #fc893b;
-  --secondary-hover: #e57326;
-  --cream-bg: #f7f3ee;
+  --primary-color: #0f4c5c;
+  --primary-hover: #0a3642;
+  --secondary-color: #e07a5f;
+  --secondary-hover: #c96449;
+  --sand-bg: #faf7f2;
   --background: #ffffff;
-  --foreground: #1a1a1a;
+  --foreground: #182226;
 }
 
 html {
@@ -17,25 +17,21 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-poppins), "Poppins", sans-serif;
+  font-family: var(--font-sans), "Plus Jakarta Sans", sans-serif;
 }
 
-.font-script {
-  font-family: var(--font-italianno), "Italianno", cursive;
+.font-display {
+  font-family: var(--font-serif), "Playfair Display", Georgia, serif;
 }
 
-/* Subtle topographic contour pattern for cream & footer sections */
-.bg-topo-cream {
-  background-color: #f7f3ee;
-  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 20 Q 40 5 70 25 T 115 20 M-10 60 Q 30 40 65 65 T 125 55 M5 100 Q 45 80 85 105 T 120 95' fill='none' stroke='%23e5ddd3' stroke-width='1.1'/%3E%3C/svg%3E");
+.bg-sand-soft {
+  background-color: #faf7f2;
 }
 
-.bg-topo-blue {
-  background-color: #0017b5;
-  background-image: url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30 Q 45 10 85 35 T 140 25 M-10 80 Q 40 55 80 85 T 145 75 M10 125 Q 55 100 95 128 T 140 115' fill='none' stroke='%231129cb' stroke-width='1.2'/%3E%3C/svg%3E");
+.bg-teal-deep {
+  background: linear-gradient(135deg, #0a2e38 0%, #0f4c5c 60%, #155e70 100%);
 }
 
-/* Hide scrollbars on horizontal carousels while keeping scroll */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

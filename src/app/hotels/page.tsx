@@ -52,7 +52,7 @@ export default function HotelsPage() {
                 {Array.from({ length: hotel.star_rating }).map((_, i) => (
                   <Star
                     key={i}
-                    className="h-3.5 w-3.5 fill-[#fc893b] text-[#fc893b]"
+                    className="h-3.5 w-3.5 fill-[#e07a5f] text-[#e07a5f]"
                   />
                 ))}
               </div>
@@ -60,7 +60,7 @@ export default function HotelsPage() {
                 {hotel.name}
               </h3>
               <p className="mt-1 flex items-center gap-1 text-xs text-gray-500">
-                <MapPin className="h-3.5 w-3.5 text-[#0017b5]" />
+                <MapPin className="h-3.5 w-3.5 text-[#0f4c5c]" />
                 {hotel.location}
               </p>
               <p className="mt-2 text-xs text-gray-600">{hotel.description}</p>
@@ -68,7 +68,7 @@ export default function HotelsPage() {
                 {hotel.amenities.map((a) => (
                   <span
                     key={a}
-                    className="rounded-full bg-[#f7f3ee] px-2.5 py-0.5 text-[10px] font-medium text-gray-700"
+                    className="rounded-full bg-[#faf7f2] px-2.5 py-0.5 text-[10px] font-medium text-gray-700"
                   >
                     {a}
                   </span>
@@ -88,7 +88,7 @@ export default function HotelsPage() {
                     destination: hotel.location,
                   })
                 }
-                className="rounded-full bg-[#0017b5] px-4 py-2 text-xs font-semibold text-white hover:bg-[#00118a]"
+                className="rounded-full bg-[#0f4c5c] px-4 py-2 text-xs font-semibold text-white hover:bg-[#0a3642]"
               >
                 Hotel Enquiry Now
               </button>
@@ -101,10 +101,10 @@ export default function HotelsPage() {
 
   return (
     <div className="pt-16">
-      <section className="bg-[#0017b5] py-14 text-white">
+      <section className="bg-[#0f4c5c] py-14 text-white">
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-4 py-1 text-xs font-semibold">
-            <Building2 className="h-3.5 w-3.5 text-[#fc893b]" />
+            <Building2 className="h-3.5 w-3.5 text-[#e07a5f]" />
             Handpicked Luxury &amp; Boutique Stays
           </span>
           <h1 className="mt-3 text-3xl font-bold sm:text-4xl">

@@ -52,11 +52,11 @@ export function DestinationRequestForm({
 
   return (
     <div className="overflow-hidden rounded-2xl bg-white text-[#1a1a1a] shadow-2xl">
-      <div className="flex items-center justify-between bg-[#0017b5] px-5 py-3.5 text-white">
+      <div className="flex items-center justify-between bg-[#0f4c5c] px-5 py-3.5 text-white">
         <h3 className="text-sm font-bold uppercase tracking-wide">
           REQUEST FOR {destinationName}
         </h3>
-        <span className="rounded-full bg-[#fc893b] px-2.5 py-0.5 text-[10px] font-bold">
+        <span className="rounded-full bg-[#e07a5f] px-2.5 py-0.5 text-[10px] font-bold">
           On Demand
         </span>
       </div>
@@ -77,7 +77,7 @@ export function DestinationRequestForm({
             placeholder="Name *"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
           />
           <input
             required
@@ -85,7 +85,7 @@ export function DestinationRequestForm({
             placeholder="Email Id *"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
           />
           <input
             required
@@ -93,14 +93,14 @@ export function DestinationRequestForm({
             placeholder="Mobile No. *"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
           />
           <textarea
             rows={2}
             placeholder="Your Question / Travel Dates..."
             value={comments}
             onChange={(e) => setComments(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0017b5] focus:outline-none"
+            className="w-full rounded-lg border border-gray-300 px-3 py-2 text-xs focus:border-[#0f4c5c] focus:outline-none"
           />
           <div className="flex items-center justify-between text-xs text-gray-600">
             <span>Send this query?</span>
@@ -127,7 +127,7 @@ export function DestinationRequestForm({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-lg bg-[#0017b5] py-2.5 text-xs font-bold text-white transition hover:bg-[#00118a] disabled:opacity-60"
+            className="w-full rounded-lg bg-[#0f4c5c] py-2.5 text-xs font-bold text-white transition hover:bg-[#0a3642] disabled:opacity-60"
           >
             {submitting ? "Submitting..." : "Submit"}
           </button>
