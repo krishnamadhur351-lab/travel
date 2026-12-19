@@ -133,13 +133,13 @@ export function Navbar() {
           {/* Right Actions */}
           <div className="flex items-center gap-2.5">
             <a
-              href="tel:+919958336902"
+              href="tel:+918800637890"
               className={`hidden items-center gap-1.5 text-xs font-semibold xl:flex ${
                 solidHeader ? "text-[#0f4c5c]" : "text-white"
               }`}
             >
               <Phone className="h-3.5 w-3.5 text-[#e07a5f]" />
-              +91-9958336902
+              +91-8800637890
             </a>
 
             <button

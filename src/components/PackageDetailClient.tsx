@@ -80,7 +80,7 @@ export function PackageDetailClient({ pkg }: { pkg: TravelPackage }) {
 
         <div className="flex items-center gap-3">
           <a
-            href={`https://wa.me/919958336902?text=${encodeURIComponent(
+            href={`https://wa.me/918800637890?text=${encodeURIComponent(
               `Hi TRAVELO, I am interested in ${pkg.title}`
             )}`}
             target="_blank"

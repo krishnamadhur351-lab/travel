@@ -151,29 +151,22 @@ export function Footer() {
               </li>
             </ul>
             <a
-              href="tel:+919958336902"
+              href="tel:+918800637890"
               className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#f4a261] hover:underline"
             >
               <Phone className="h-4 w-4" />
-              +91 9958336902
+              +91 8800637890
             </a>
           </div>
         </div>
 
         {/* Offices */}
-        <div className="mt-10 grid grid-cols-1 gap-6 border-t border-white/10 pt-8 text-xs text-white/75 md:grid-cols-2">
+        <div className="mt-10 border-t border-white/10 pt-8 text-xs text-white/75">
           <div className="flex items-start gap-2.5">
             <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e07a5f]" />
             <div>
-              <p className="font-semibold text-white">New Delhi Studio</p>
-              <p>G-32, Block G, Lajpat Nagar II, New Delhi - 110024</p>
-            </div>
-          </div>
-          <div className="flex items-start gap-2.5">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#e07a5f]" />
-            <div>
-              <p className="font-semibold text-white">Hanoi Desk</p>
-              <p>12 P. Hàng Vai, Hàng Bo, Hoàn Kiem, Hà Noi, Vietnam</p>
+              <p className="font-semibold text-white">Office Locations</p>
+              <p>Upcoming — New TRAVELO studio locations launching soon.</p>
             </div>
           </div>
         </div>

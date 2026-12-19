@@ -34,7 +34,7 @@ export function FloatingWidgets() {
         </button>
 
         <a
-          href="https://wa.me/919958336902?text=Hi%20TRAVELO%2C%20I%20would%20like%20to%20plan%20a%20trip!"
+          href="https://wa.me/918800637890?text=Hi%20TRAVELO%2C%20I%20would%20like%20to%20plan%20a%20trip!"
           target="_blank"
           rel="noreferrer"
           className="flex items-center gap-2 rounded-full bg-[#e07a5f] px-4 py-2.5 text-xs font-semibold text-white shadow-lg transition hover:bg-[#c96449]"

@@ -13,7 +13,7 @@ export default function AboutUsPage() {
           <p className="mx-auto mt-3 max-w-2xl text-sm text-white/85">
             TRAVELO is a full-service travel agency crafting bespoke
             holidays, honeymoons, cruises, hotel stays, and global visa
-            solutions from New Delhi and Hanoi.
+            solutions for travelers worldwide.
           </p>
         </div>
       </div>
