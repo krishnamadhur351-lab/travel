@@ -61,8 +61,8 @@ export function HomeSections({
   return (
     <div className="w-full overflow-x-hidden">
       {/* 1. EDITORIAL SPLIT HERO */}
-      <section className="relative bg-teal-deep pb-20 pt-28 text-white sm:pb-28 sm:pt-32">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <section className="relative bg-teal-deep pb-14 pt-24 text-white sm:pb-28 sm:pt-32">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-[#f4a261] backdrop-blur-xs">
               <Compass className="h-3.5 w-3.5" />
@@ -93,7 +93,7 @@ export function HomeSections({
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Where do you want to go?"
-                    className="w-full bg-transparent text-xs font-medium placeholder:text-gray-400 focus:outline-none sm:text-sm"
+                    className="min-w-0 w-full bg-transparent text-base font-medium placeholder:text-gray-400 focus:outline-none sm:text-sm"
                   />
                 </div>
 
@@ -101,7 +101,7 @@ export function HomeSections({
                   <select
                     value={selectedQuickTheme}
                     onChange={(e) => setSelectedQuickTheme(e.target.value)}
-                    className="w-full bg-transparent text-xs font-medium text-gray-700 focus:outline-none sm:text-sm"
+                    className="min-w-0 w-full bg-transparent text-base font-medium text-gray-700 focus:outline-none sm:text-sm"
                   >
                     <option value="">All Travel Styles</option>
                     {themes.map((t) => (
@@ -123,7 +123,7 @@ export function HomeSections({
             </form>
 
             {/* Quick Trust Metrics */}
-            <div className="mt-8 flex flex-wrap gap-8 border-t border-white/15 pt-6 text-xs">
+            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/15 pt-6 text-xs sm:flex sm:flex-wrap sm:gap-8">
               <div>
                 <p className="text-xl font-bold text-white">10,000+</p>
                 <p className="text-white/70">Happy Travelers</p>
@@ -207,7 +207,7 @@ export function HomeSections({
               key={dest.id}
               href={`/destinations/${dest.slug}`}
               className={`group relative overflow-hidden rounded-3xl shadow-sm ${
-                idx === 0 || idx === 5 ? "sm:col-span-2 h-72" : "h-72"
+                idx === 0 || idx === 5 ? "h-56 sm:col-span-2 sm:h-72" : "h-56 sm:h-72"
               }`}
             >
               <img

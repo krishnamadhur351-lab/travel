@@ -282,8 +282,8 @@ export function AdminDashboardClient({
       </div>
 
       {/* Tabs */}
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap gap-2">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+        <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-1 sm:flex-wrap">
           {[
             { id: "enquiries", label: `Enquiries (${enquiries.length})`, icon: MessageSquare },
             { id: "packages", label: `Packages (${packages.length})`, icon: PackageIcon },
@@ -297,7 +297,7 @@ export function AdminDashboardClient({
               <button
                 key={item.id}
                 onClick={() => setTab(item.id as typeof tab)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold transition ${
                   tab === item.id
                     ? "bg-[#0f4c5c] text-white shadow"
                     : "bg-white text-gray-700 hover:bg-gray-100"

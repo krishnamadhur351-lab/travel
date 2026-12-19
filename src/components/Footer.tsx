@@ -32,8 +32,8 @@ export function Footer() {
   };
 
   return (
-    <footer id="footer" className="bg-[#0a2e38] text-white">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <footer id="footer" className="bg-[#0a2e38] pb-20 text-white sm:pb-6">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand + Newsletter */}
           <div className="lg:col-span-2">

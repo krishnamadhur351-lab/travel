@@ -226,7 +226,7 @@ export function Navbar() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-drawer-in flex h-full w-80 max-w-full flex-col justify-between bg-[#0a2e38] p-6 text-white shadow-2xl"
+            className="animate-drawer-in flex h-full w-80 max-w-[88vw] flex-col justify-between overflow-y-auto bg-[#0a2e38] p-5 text-white shadow-2xl"
           >
             <div>
               <div className="flex items-center justify-between border-b border-white/15 pb-4">
@@ -309,7 +309,7 @@ export function Navbar() {
                 setDrawerOpen(false);
                 openEnquiry({ enquiryType: "general" });
               }}
-              className="w-full rounded-full bg-[#e07a5f] py-3 text-xs font-bold text-white hover:bg-[#c96449]"
+              className="mt-4 w-full shrink-0 rounded-full bg-[#e07a5f] py-3 text-xs font-bold text-white hover:bg-[#c96449]"
             >
               Request Custom Itinerary
             </button>
