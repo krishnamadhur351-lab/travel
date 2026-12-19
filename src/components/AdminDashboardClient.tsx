@@ -116,9 +116,18 @@ export function AdminDashboardClient({
     "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
   );
   const [editingPkgId, setEditingPkgId] = useState<string | null>(null);
+  const [editPkgTitle, setEditPkgTitle] = useState("");
+  const [editPkgLocation, setEditPkgLocation] = useState("");
+  const [editPkgTheme, setEditPkgTheme] = useState("");
+  const [editPkgDestId, setEditPkgDestId] = useState("");
+  const [editPkgNights, setEditPkgNights] = useState("3");
+  const [editPkgDays, setEditPkgDays] = useState("4");
   const [editPriceDisplay, setEditPriceDisplay] = useState("");
   const [editPriceAmount, setEditPriceAmount] = useState("");
-  const [savingPrice, setSavingPrice] = useState(false);
+  const [editPkgBadge, setEditPkgBadge] = useState("");
+  const [editPkgOverview, setEditPkgOverview] = useState("");
+  const [editPkgImage, setEditPkgImage] = useState("");
+  const [savingPkg, setSavingPkg] = useState(false);
   const [notice, setNotice] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -232,26 +241,50 @@ export function AdminDashboardClient({
     }
   };
 
-  const savePackagePrice = async (id: string) => {
-    if (!editPriceDisplay.trim()) return;
-    setSavingPrice(true);
+  const startEditPackage = (p: TravelPackage) => {
+    setEditingPkgId(p.id);
+    setEditPkgTitle(p.title);
+    setEditPkgLocation(p.location_label);
+    setEditPkgTheme(p.theme_name);
+    setEditPkgDestId(p.destination_id || "");
+    setEditPkgNights(String(p.duration_nights));
+    setEditPkgDays(String(p.duration_days));
+    setEditPriceDisplay(p.price_display);
+    setEditPriceAmount(p.price_amount != null ? String(p.price_amount) : "");
+    setEditPkgBadge(p.badge_text || "");
+    setEditPkgOverview(p.overview || "");
+    setEditPkgImage(p.image_url);
+  };
+
+  const savePackageEdit = async (id: string) => {
+    if (!editPkgTitle.trim() || !editPriceDisplay.trim()) return;
+    setSavingPkg(true);
     const parsedAmount = editPriceAmount.trim()
       ? Number(editPriceAmount.trim())
       : null;
     const { data, error } = await supabase
       .from("packages")
       .update({
+        title: editPkgTitle.trim(),
+        location_label: editPkgLocation.trim(),
+        theme_name: editPkgTheme.trim() || "Packages",
+        destination_id: editPkgDestId || null,
+        duration_nights: Number(editPkgNights) || 3,
+        duration_days: Number(editPkgDays) || 4,
         price_display: editPriceDisplay.trim(),
         price_amount: Number.isFinite(parsedAmount) ? parsedAmount : null,
+        badge_text: editPkgBadge.trim() || null,
+        overview: editPkgOverview.trim() || null,
+        image_url: editPkgImage,
       })
       .eq("id", id)
       .select()
       .single();
-    setSavingPrice(false);
+    setSavingPkg(false);
     if (!error && data) {
       setPackages((prev) => prev.map((p) => (p.id === id ? data : p)));
       setEditingPkgId(null);
-      setNotice(`Updated price for "${data.title}"`);
+      setNotice(`Updated package "${data.title}"`);
     }
   };
 
@@ -922,19 +955,13 @@ export function AdminDashboardClient({
                               if (isEditing) {
                                 setEditingPkgId(null);
                               } else {
-                                setEditingPkgId(p.id);
-                                setEditPriceDisplay(p.price_display);
-                                setEditPriceAmount(
-                                  p.price_amount != null
-                                    ? String(p.price_amount)
-                                    : ""
-                                );
+                                startEditPackage(p);
                               }
                             }}
                             className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 px-3 py-1.5 text-xs font-semibold text-indigo-700 hover:bg-indigo-600 hover:text-white"
                           >
                             <Pencil className="h-3.5 w-3.5" />
-                            Edit Price
+                            {isEditing ? "Close" : "Edit"}
                           </button>
                           <button
                             onClick={() => deletePackage(p.id)}
@@ -946,32 +973,171 @@ export function AdminDashboardClient({
                       </div>
 
                       {isEditing && (
-                        <div className="mt-3 flex flex-wrap items-end gap-2 border-t pt-3">
-                          <input
-                            type="text"
-                            value={editPriceDisplay}
-                            onChange={(e) =>
-                              setEditPriceDisplay(e.target.value)
-                            }
-                            placeholder="Display Price"
-                            className="min-w-[160px] flex-1 rounded-lg border px-3 py-1.5 text-xs"
+                        <div className="animate-modal-in mt-4 space-y-3 border-t border-slate-100 pt-4">
+                          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Package Title
+                              </label>
+                              <input
+                                type="text"
+                                value={editPkgTitle}
+                                onChange={(e) => setEditPkgTitle(e.target.value)}
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Location Label
+                              </label>
+                              <input
+                                type="text"
+                                value={editPkgLocation}
+                                onChange={(e) =>
+                                  setEditPkgLocation(e.target.value)
+                                }
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Linked Destination
+                              </label>
+                              <select
+                                value={editPkgDestId}
+                                onChange={(e) =>
+                                  setEditPkgDestId(e.target.value)
+                                }
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              >
+                                <option value="">None</option>
+                                {destinations.map((d) => (
+                                  <option key={d.id} value={d.id}>
+                                    {d.name}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Theme
+                              </label>
+                              <input
+                                type="text"
+                                value={editPkgTheme}
+                                onChange={(e) => setEditPkgTheme(e.target.value)}
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Badge (e.g. 15 % Off)
+                              </label>
+                              <input
+                                type="text"
+                                value={editPkgBadge}
+                                onChange={(e) => setEditPkgBadge(e.target.value)}
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Nights
+                              </label>
+                              <input
+                                type="number"
+                                value={editPkgNights}
+                                onChange={(e) =>
+                                  setEditPkgNights(e.target.value)
+                                }
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Days
+                              </label>
+                              <input
+                                type="number"
+                                value={editPkgDays}
+                                onChange={(e) => setEditPkgDays(e.target.value)}
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Display Price
+                              </label>
+                              <input
+                                type="text"
+                                value={editPriceDisplay}
+                                onChange={(e) =>
+                                  setEditPriceDisplay(e.target.value)
+                                }
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              />
+                            </div>
+                            <div>
+                              <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                                Numeric ₹
+                              </label>
+                              <input
+                                type="number"
+                                value={editPriceAmount}
+                                onChange={(e) =>
+                                  setEditPriceAmount(e.target.value)
+                                }
+                                className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                              />
+                            </div>
+                          </div>
+
+                          <div>
+                            <label className="mb-1 block text-[11px] font-semibold text-slate-600">
+                              Overview
+                            </label>
+                            <textarea
+                              rows={2}
+                              value={editPkgOverview}
+                              onChange={(e) =>
+                                setEditPkgOverview(e.target.value)
+                              }
+                              className="w-full rounded-lg border px-3 py-2 text-base sm:text-xs"
+                            />
+                          </div>
+
+                          <MediaUploadInput
+                            folder="packages"
+                            value={editPkgImage}
+                            onChange={setEditPkgImage}
+                            label="Update Package Photo or Video"
+                            recommendedSize="1200 × 800 px (3:2 landscape) · Max 50 MB"
                           />
-                          <input
-                            type="number"
-                            value={editPriceAmount}
-                            onChange={(e) => setEditPriceAmount(e.target.value)}
-                            placeholder="Numeric ₹"
-                            className="w-36 rounded-lg border px-3 py-1.5 text-xs"
-                          />
-                          <button
-                            type="button"
-                            disabled={savingPrice}
-                            onClick={() => savePackagePrice(p.id)}
-                            className="inline-flex items-center gap-1 rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white"
-                          >
-                            <Save className="h-3.5 w-3.5" />
-                            {savingPrice ? "Saving..." : "Save"}
-                          </button>
+
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            <button
+                              type="button"
+                              disabled={savingPkg}
+                              onClick={() => savePackageEdit(p.id)}
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-5 py-2 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+                            >
+                              <Save className="h-3.5 w-3.5" />
+                              {savingPkg ? "Saving..." : "Save Changes"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setEditingPkgId(null)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 px-4 py-2 text-xs font-medium text-slate-600 hover:bg-slate-50"
+                            >
+                              Cancel
+                            </button>
+                          </div>
                         </div>
                       )}
                     </div>
