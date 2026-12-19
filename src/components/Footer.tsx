@@ -118,7 +118,7 @@ export function Footer() {
           {/* Company & Support */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-[#f4a261]">
-              Support &amp; Portal
+              Support &amp; Account
             </h4>
             <ul className="mt-3 space-y-2 text-xs text-white/80">
               <li>
@@ -145,8 +145,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:text-[#e07a5f]">
-                  Admin Portal
+                <Link href="/login" className="hover:text-[#e07a5f]">
+                  Sign In
+                </Link>
+              </li>
+              <li>
+                <Link href="/signup" className="hover:text-[#e07a5f]">
+                  Create Account
                 </Link>
               </li>
             </ul>

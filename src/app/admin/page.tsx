@@ -18,6 +18,7 @@ export default async function AdminPage() {
     { data: destinations },
     { data: testimonials },
     { data: subscribers },
+    { data: users },
   ] = await Promise.all([
     supabase
       .from("enquiries")
@@ -39,6 +40,10 @@ export default async function AdminPage() {
       .from("newsletter_subscribers")
       .select("*")
       .order("created_at", { ascending: false }),
+    supabase
+      .from("profiles")
+      .select("*")
+      .order("created_at", { ascending: false }),
   ]);
 
   return (
@@ -49,6 +54,7 @@ export default async function AdminPage() {
       initialDestinations={destinations || []}
       initialTestimonials={testimonials || []}
       initialSubscribers={subscribers || []}
+      initialUsers={users || []}
     />
   );
 }

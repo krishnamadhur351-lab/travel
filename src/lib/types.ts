@@ -131,3 +131,13 @@ export interface Enquiry {
   status: "new" | "contacted" | "closed";
   created_at: string;
 }
+
+export interface UserProfile {
+  id: string;
+  full_name: string | null;
+  email: string;
+  phone: string | null;
+  role: string;
+  status: "active" | "blocked";
+  created_at: string;
+}

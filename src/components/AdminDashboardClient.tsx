@@ -15,6 +15,9 @@ import {
   Pencil,
   Save,
   X,
+  Users,
+  ShieldBan,
+  ShieldCheck,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import type {
@@ -22,6 +25,7 @@ import type {
   Enquiry,
   Testimonial,
   TravelPackage,
+  UserProfile,
 } from "@/lib/types";
 
 interface Subscriber {
@@ -37,6 +41,7 @@ export function AdminDashboardClient({
   initialDestinations,
   initialTestimonials,
   initialSubscribers,
+  initialUsers,
 }: {
   userEmail: string;
   initialEnquiries: Enquiry[];
@@ -44,12 +49,18 @@ export function AdminDashboardClient({
   initialDestinations: Destination[];
   initialTestimonials: Testimonial[];
   initialSubscribers: Subscriber[];
+  initialUsers: UserProfile[];
 }) {
   const router = useRouter();
   const supabase = createClient();
 
   const [tab, setTab] = useState<
-    "enquiries" | "packages" | "destinations" | "testimonials" | "newsletter"
+    | "enquiries"
+    | "packages"
+    | "destinations"
+    | "testimonials"
+    | "newsletter"
+    | "users"
   >("enquiries");
 
   const [enquiries, setEnquiries] = useState(initialEnquiries);
@@ -57,6 +68,7 @@ export function AdminDashboardClient({
   const [destinations, setDestinations] = useState(initialDestinations);
   const [testimonials, setTestimonials] = useState(initialTestimonials);
   const [subscribers] = useState(initialSubscribers);
+  const [users, setUsers] = useState(initialUsers);
 
   // Add Package form state
   const [pkgTitle, setPkgTitle] = useState("");
@@ -225,6 +237,27 @@ export function AdminDashboardClient({
     if (!error) setTestimonials((prev) => prev.filter((t) => t.id !== id));
   };
 
+  const toggleUserStatus = async (
+    id: string,
+    currentStatus: "active" | "blocked"
+  ) => {
+    const nextStatus = currentStatus === "active" ? "blocked" : "active";
+    const { error } = await supabase
+      .from("profiles")
+      .update({ status: nextStatus })
+      .eq("id", id);
+    if (!error) {
+      setUsers((prev) =>
+        prev.map((u) => (u.id === id ? { ...u, status: nextStatus } : u))
+      );
+    }
+  };
+
+  const deleteUserProfile = async (id: string) => {
+    const { error } = await supabase.from("profiles").delete().eq("id", id);
+    if (!error) setUsers((prev) => prev.filter((u) => u.id !== id));
+  };
+
   return (
     <div className="min-h-screen bg-[#faf7f2] pt-16">
       {/* Top Bar */}
@@ -257,6 +290,7 @@ export function AdminDashboardClient({
             { id: "destinations", label: `Destinations (${destinations.length})`, icon: MapPin },
             { id: "testimonials", label: `Testimonials (${testimonials.length})`, icon: Star },
             { id: "newsletter", label: `Newsletter (${subscribers.length})`, icon: Mail },
+            { id: "users", label: `Users (${users.length})`, icon: Users },
           ].map((item) => {
             const Icon = item.icon;
             return (
@@ -665,6 +699,88 @@ export function AdminDashboardClient({
                 </li>
               ))}
             </ul>
+          </div>
+        )}
+
+        {/* USERS TAB */}
+        {tab === "users" && (
+          <div className="mt-6 space-y-3">
+            {users.length === 0 ? (
+              <p className="rounded-xl bg-white p-8 text-center text-sm text-gray-500">
+                No registered users yet.
+              </p>
+            ) : (
+              users.map((u) => (
+                <div
+                  key={u.id}
+                  className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow-xs"
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#0f4c5c] text-sm font-bold text-white">
+                      {(u.full_name || u.email).charAt(0).toUpperCase()}
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-sm font-bold text-[#182226]">
+                          {u.full_name || "Traveler"}
+                        </h3>
+                        <span className="rounded-full bg-[#0f4c5c]/10 px-2 py-0.5 text-[10px] font-bold uppercase text-[#0f4c5c]">
+                          {u.role}
+                        </span>
+                        <span
+                          className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase ${
+                            u.status === "active"
+                              ? "bg-emerald-100 text-emerald-700"
+                              : "bg-red-100 text-red-700"
+                          }`}
+                        >
+                          {u.status}
+                        </span>
+                      </div>
+                      <p className="text-xs text-gray-500">
+                        {u.email}
+                        {u.phone ? ` · ${u.phone}` : ""} · Joined{" "}
+                        {new Date(u.created_at).toLocaleDateString()}
+                      </p>
+                    </div>
+                  </div>
+
+                  {u.role !== "admin" && (
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => toggleUserStatus(u.id, u.status)}
+                        className={`inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-white ${
+                          u.status === "active"
+                            ? "bg-amber-600 hover:bg-amber-700"
+                            : "bg-emerald-600 hover:bg-emerald-700"
+                        }`}
+                      >
+                        {u.status === "active" ? (
+                          <>
+                            <ShieldBan className="h-3.5 w-3.5" />
+                            Block
+                          </>
+                        ) : (
+                          <>
+                            <ShieldCheck className="h-3.5 w-3.5" />
+                            Activate
+                          </>
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => deleteUserProfile(u.id)}
+                        className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+                        title="Remove user profile"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))
+            )}
           </div>
         )}
       </div>

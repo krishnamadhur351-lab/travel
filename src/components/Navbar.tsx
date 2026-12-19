@@ -23,8 +23,10 @@ import {
   RotateCcw,
   CreditCard,
   Sparkles,
+  LogIn,
 } from "lucide-react";
 import { useUI } from "./UIProvider";
+import { createClient } from "@/lib/supabase/client";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -34,12 +36,26 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [destDropdownOpen, setDestDropdownOpen] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase.auth.getUser().then(({ data }) => {
+      setUserEmail(data.user?.email ?? null);
+    });
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user?.email ?? null);
+    });
+    return () => subscription.unsubscribe();
   }, []);
 
   const solidHeader = !isHome || scrolled;
@@ -151,17 +167,40 @@ export function Navbar() {
               Plan a Trip
             </button>
 
-            <Link
-              href="/admin"
-              title="Backend Access Portal"
-              className={`flex h-9 w-9 items-center justify-center rounded-full border transition ${
-                solidHeader
-                  ? "border-gray-200 text-[#0f4c5c] hover:bg-[#0f4c5c] hover:text-white"
-                  : "border-white/30 text-white hover:bg-white hover:text-[#0f4c5c]"
-              }`}
-            >
-              <User className="h-4 w-4" />
-            </Link>
+            {userEmail ? (
+              <Link
+                href="/account"
+                title={userEmail}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                  solidHeader
+                    ? "border-[#0f4c5c]/30 text-[#0f4c5c] hover:bg-[#0f4c5c] hover:text-white"
+                    : "border-white/30 text-white hover:bg-white hover:text-[#0f4c5c]"
+                }`}
+              >
+                <User className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">Account</span>
+              </Link>
+            ) : (
+              <div className="hidden items-center gap-1.5 sm:flex">
+                <Link
+                  href="/login"
+                  className={`inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                    solidHeader
+                      ? "border-[#0f4c5c]/30 text-[#0f4c5c] hover:bg-[#0f4c5c] hover:text-white"
+                      : "border-white/30 text-white hover:bg-white hover:text-[#0f4c5c]"
+                  }`}
+                >
+                  <LogIn className="h-3.5 w-3.5" />
+                  Sign In
+                </Link>
+                <Link
+                  href="/signup"
+                  className="rounded-full bg-[#0f4c5c] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#0a3642]"
+                >
+                  Sign Up
+                </Link>
+              </div>
+            )}
 
             <button
               type="button"
@@ -240,7 +279,12 @@ export function Navbar() {
                     icon: RotateCcw,
                   },
                   { href: "/pay-now", label: "Pay Now", icon: CreditCard },
-                  { href: "/admin", label: "Admin Portal", icon: User },
+                  ...(userEmail
+                    ? [{ href: "/account", label: "My Account", icon: User }]
+                    : [
+                        { href: "/login", label: "Sign In", icon: LogIn },
+                        { href: "/signup", label: "Create Account", icon: User },
+                      ]),
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
