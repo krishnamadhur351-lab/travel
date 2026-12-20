@@ -42,10 +42,10 @@ export default function AboutUsPage() {
 
         <div className="mt-12 text-center">
           <Link
-            href="/packages"
+            href="/flights"
             className="rounded-full bg-[#e07a5f] px-8 py-3 text-sm font-semibold text-white hover:bg-[#c96449]"
           >
-            Explore Holiday Packages
+            Search &amp; Book Flights
           </Link>
         </div>
       </div>

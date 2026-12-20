@@ -123,14 +123,8 @@ export function Navbar() {
               )}
             </div>
 
-            <Link href="/packages" className="transition hover:text-[#e07a5f]">
-              Packages
-            </Link>
-            <Link
-              href="/packages?theme=Upcoming%20Trips"
-              className="transition hover:text-[#e07a5f]"
-            >
-              Upcoming Trips
+            <Link href="/flights" className="transition hover:text-[#e07a5f]">
+              Flights
             </Link>
             <Link href="/visa" className="transition hover:text-[#e07a5f]">
               Visa
@@ -245,8 +239,7 @@ export function Navbar() {
               <div className="mt-4 space-y-1 border-b border-white/15 pb-4 lg:hidden">
                 {[
                   { href: "/destinations", label: "Destinations", icon: Compass },
-                  { href: "/packages", label: "Packages", icon: Briefcase },
-                  { href: "/packages?theme=Upcoming%20Trips", label: "Upcoming Trips", icon: Plane },
+                  { href: "/flights", label: "Flights", icon: Plane },
                   { href: "/visa", label: "Visa", icon: Globe },
                   { href: "/cruise", label: "Cruise", icon: Ship },
                   { href: "/hotels", label: "Hotels", icon: Building2 },

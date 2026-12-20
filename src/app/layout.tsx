@@ -20,9 +20,9 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "TRAVELO | Bespoke Holidays, Cruises, Hotels & Visa Concierge",
+  title: "TRAVELO | Flight Bookings, Cruises, Hotels & Visa Concierge",
   description:
-    "Discover handcrafted domestic and international journeys, luxury stays, cruises, and seamless visa assistance with TRAVELO.",
+    "Book domestic and international flights, luxury cruises, curated hotels, and seamless visa assistance with TRAVELO.",
 };
 
 export default async function RootLayout({
@@ -31,11 +31,14 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const supabase = await createClient();
-  const { data: destinations } = await supabase
-    .from("destinations")
-    .select("id, name, slug")
-    .order("display_order", { ascending: true })
-    .limit(12);
+  const [{ data: destinations }, { data: siteSettings }] = await Promise.all([
+    supabase
+      .from("destinations")
+      .select("id, name, slug")
+      .order("display_order", { ascending: true })
+      .limit(12),
+    supabase.from("site_settings").select("*").eq("id", "default").single(),
+  ]);
 
   return (
     <html
@@ -46,7 +49,7 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <NavigationProgress />
         </Suspense>
-        <UIProvider destinations={destinations || []}>
+        <UIProvider destinations={destinations || []} siteSettings={siteSettings}>
           <PublicShell>{children}</PublicShell>
         </UIProvider>
       </body>

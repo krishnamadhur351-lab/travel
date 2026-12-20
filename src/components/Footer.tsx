@@ -2,10 +2,18 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Phone, MapPin, CheckCircle2, Compass } from "lucide-react";
+import {
+  Phone,
+  MapPin,
+  CheckCircle2,
+  Compass,
+  MessageCircle,
+} from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { useUI } from "./UIProvider";
 
 export function Footer() {
+  const { siteSettings } = useUI();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -93,8 +101,8 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/packages" className="hover:text-[#e07a5f]">
-                  Holiday Packages
+                <Link href="/flights" className="hover:text-[#e07a5f]">
+                  Flights
                 </Link>
               </li>
               <li>
@@ -162,6 +170,29 @@ export function Footer() {
               <Phone className="h-4 w-4" />
               +91 8800637890
             </a>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                { label: "WhatsApp", href: siteSettings.whatsapp_url, icon: <MessageCircle className="h-4 w-4" /> },
+                { label: "Facebook", href: siteSettings.facebook_url, icon: <span className="text-xs font-bold">f</span> },
+                { label: "Instagram", href: siteSettings.instagram_url, icon: <span className="text-[10px] font-bold">IG</span> },
+                { label: "YouTube", href: siteSettings.youtube_url, icon: <span className="text-[10px] font-bold">YT</span> },
+                { label: "X", href: siteSettings.x_url, icon: <span className="text-xs font-bold">𝕏</span> },
+                { label: "LinkedIn", href: siteSettings.linkedin_url, icon: <span className="text-[10px] font-bold">in</span> },
+              ]
+                .filter((s) => s.href)
+                .map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.label}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#e07a5f]"
+                  >
+                    {s.icon}
+                  </a>
+                ))}
+            </div>
           </div>
         </div>
 
@@ -187,6 +218,29 @@ export function Footer() {
                 {b}
               </span>
             ))}
+            <div className="mt-4 flex flex-wrap gap-2">
+              {[
+                { label: "WhatsApp", href: siteSettings.whatsapp_url, icon: <MessageCircle className="h-4 w-4" /> },
+                { label: "Facebook", href: siteSettings.facebook_url, icon: <span className="text-xs font-bold">f</span> },
+                { label: "Instagram", href: siteSettings.instagram_url, icon: <span className="text-[10px] font-bold">IG</span> },
+                { label: "YouTube", href: siteSettings.youtube_url, icon: <span className="text-[10px] font-bold">YT</span> },
+                { label: "X", href: siteSettings.x_url, icon: <span className="text-xs font-bold">𝕏</span> },
+                { label: "LinkedIn", href: siteSettings.linkedin_url, icon: <span className="text-[10px] font-bold">in</span> },
+              ]
+                .filter((s) => s.href)
+                .map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={s.label}
+                    className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#e07a5f]"
+                  >
+                    {s.icon}
+                  </a>
+                ))}
+            </div>
           </div>
         </div>
       </div>

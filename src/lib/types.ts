@@ -148,3 +148,33 @@ export interface UserProfile {
   status: "active" | "blocked";
   created_at: string;
 }
+
+export interface Flight {
+  id: string;
+  origin: string;
+  origin_code: string;
+  destination: string;
+  destination_code: string;
+  airline: string;
+  flight_number: string;
+  departure_time: string;
+  arrival_time: string;
+  duration: string;
+  stops: string;
+  cabin_class: string;
+  price_display: string;
+  price_amount: number | null;
+  image_url: string;
+  is_featured: boolean;
+}
+
+export interface SiteSettings {
+  id: string;
+  phone_number: string;
+  whatsapp_url: string;
+  facebook_url: string;
+  instagram_url: string;
+  youtube_url: string;
+  x_url: string;
+  linkedin_url: string;
+}

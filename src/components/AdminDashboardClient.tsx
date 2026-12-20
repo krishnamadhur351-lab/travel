@@ -26,6 +26,8 @@ import {
   ExternalLink,
   Menu,
   KeyRound,
+  Plane,
+  Share2,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { MediaUploadInput } from "@/components/MediaUploadInput";
@@ -39,6 +41,8 @@ import type {
   TravelPackage,
   UserProfile,
   Visa,
+  Flight,
+  SiteSettings,
 } from "@/lib/types";
 
 interface Subscriber {
@@ -59,6 +63,8 @@ type TabId =
   | "testimonials"
   | "users"
   | "newsletter"
+  | "flights"
+  | "social"
   | "security";
 
 export function AdminDashboardClient({
@@ -73,6 +79,8 @@ export function AdminDashboardClient({
   initialTestimonials,
   initialSubscribers,
   initialUsers,
+  initialFlights,
+  initialSiteSettings,
 }: {
   userEmail: string;
   initialEnquiries: Enquiry[];
@@ -85,6 +93,8 @@ export function AdminDashboardClient({
   initialTestimonials: Testimonial[];
   initialSubscribers: Subscriber[];
   initialUsers: UserProfile[];
+  initialFlights: Flight[];
+  initialSiteSettings: SiteSettings | null;
 }) {
   const router = useRouter();
   const supabase = createClient();
@@ -102,6 +112,38 @@ export function AdminDashboardClient({
   const [testimonials, setTestimonials] = useState(initialTestimonials);
   const [subscribers, setSubscribers] = useState(initialSubscribers);
   const [users, setUsers] = useState(initialUsers);
+  const [flights, setFlights] = useState(initialFlights);
+  const [social, setSocial] = useState<SiteSettings>(
+    initialSiteSettings || {
+      id: "default",
+      phone_number: "+918800637890",
+      whatsapp_url: "https://wa.me/918800637890",
+      facebook_url: "https://facebook.com",
+      instagram_url: "https://instagram.com",
+      youtube_url: "https://youtube.com",
+      x_url: "https://x.com",
+      linkedin_url: "https://linkedin.com",
+    }
+  );
+  const [savingSocial, setSavingSocial] = useState(false);
+
+  // Flight create
+  const [fltOrigin, setFltOrigin] = useState("");
+  const [fltOriginCode, setFltOriginCode] = useState("");
+  const [fltDest, setFltDest] = useState("");
+  const [fltDestCode, setFltDestCode] = useState("");
+  const [fltAirline, setFltAirline] = useState("");
+  const [fltNum, setFltNum] = useState("");
+  const [fltDep, setFltDep] = useState("09:00");
+  const [fltArr, setFltArr] = useState("12:30");
+  const [fltDuration, setFltDuration] = useState("3h 30m");
+  const [fltStops, setFltStops] = useState("Non-stop");
+  const [fltCabin, setFltCabin] = useState("Economy");
+  const [fltPrice, setFltPrice] = useState("₹ 15,000");
+  const [fltAmount, setFltAmount] = useState("15000");
+  const [fltImage, setFltImage] = useState(
+    "https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80"
+  );
 
   // Package create + inline price edit
   const [pkgTitle, setPkgTitle] = useState("");
@@ -510,10 +552,71 @@ export function AdminDashboardClient({
     setNotice("Admin password updated successfully!");
   };
 
+  const addFlight = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const { data, error } = await supabase
+      .from("flights")
+      .insert({
+        origin: fltOrigin,
+        origin_code: fltOriginCode.toUpperCase(),
+        destination: fltDest,
+        destination_code: fltDestCode.toUpperCase(),
+        airline: fltAirline,
+        flight_number: fltNum,
+        departure_time: fltDep,
+        arrival_time: fltArr,
+        duration: fltDuration,
+        stops: fltStops,
+        cabin_class: fltCabin,
+        price_display: fltPrice,
+        price_amount: fltAmount ? Number(fltAmount) : null,
+        image_url: fltImage,
+        is_featured: true,
+      })
+      .select()
+      .single();
+    if (!error && data) {
+      setFlights((prev) => [data, ...prev]);
+      setFltOrigin("");
+      setFltOriginCode("");
+      setFltDest("");
+      setFltDestCode("");
+      setFltAirline("");
+      setFltNum("");
+      setNotice(`Added flight ${data.origin_code} → ${data.destination_code}`);
+    }
+  };
+
+  const deleteFlight = async (id: string) => {
+    const { error } = await supabase.from("flights").delete().eq("id", id);
+    if (!error) setFlights((prev) => prev.filter((f) => f.id !== id));
+  };
+
+  const saveSocialSettings = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingSocial(true);
+    setNotice("");
+    const { error } = await supabase.from("site_settings").upsert({
+      id: "default",
+      phone_number: social.phone_number,
+      whatsapp_url: social.whatsapp_url,
+      facebook_url: social.facebook_url,
+      instagram_url: social.instagram_url,
+      youtube_url: social.youtube_url,
+      x_url: social.x_url,
+      linkedin_url: social.linkedin_url,
+      updated_at: new Date().toISOString(),
+    });
+    setSavingSocial(false);
+    if (!error) {
+      setNotice("Social media links & contact settings saved!");
+    }
+  };
+
   const navItems: { id: TabId; label: string; count?: number; icon: React.ElementType }[] = [
     { id: "overview", label: "Dashboard Overview", icon: LayoutDashboard },
     { id: "enquiries", label: "Enquiries", count: enquiries.length, icon: MessageSquare },
-    { id: "packages", label: "Packages", count: packages.length, icon: PackageIcon },
+    { id: "flights", label: "Flights", count: flights.length, icon: Plane },
     { id: "destinations", label: "Destinations", count: destinations.length, icon: MapPin },
     { id: "cruises", label: "Cruises", count: cruises.length, icon: Ship },
     { id: "hotels", label: "Hotels", count: hotels.length, icon: Building2 },
@@ -522,6 +625,8 @@ export function AdminDashboardClient({
     { id: "testimonials", label: "Testimonials", count: testimonials.length, icon: Star },
     { id: "users", label: "Users", count: users.length, icon: Users },
     { id: "newsletter", label: "Newsletter", count: subscribers.length, icon: Mail },
+    { id: "social", label: "Social Links", icon: Share2 },
+    { id: "packages", label: "Packages (Archive)", count: packages.length, icon: PackageIcon },
     { id: "security", label: "Change Password", icon: KeyRound },
   ];
 
@@ -1685,6 +1790,225 @@ export function AdminDashboardClient({
                   </li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {/* FLIGHTS */}
+          {tab === "flights" && (
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <form
+                onSubmit={addFlight}
+                className="space-y-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-2xs lg:col-span-4 lg:self-start"
+              >
+                <h3 className="flex items-center gap-1.5 text-sm font-bold text-indigo-700">
+                  <Plus className="h-4 w-4" /> Add Flight Deal
+                </h3>
+                <div className="grid grid-cols-3 gap-2">
+                  <input
+                    required
+                    placeholder="From City"
+                    value={fltOrigin}
+                    onChange={(e) => setFltOrigin(e.target.value)}
+                    className="col-span-2 rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                  <input
+                    required
+                    placeholder="DEL"
+                    value={fltOriginCode}
+                    onChange={(e) => setFltOriginCode(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base uppercase sm:text-xs"
+                  />
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <input
+                    required
+                    placeholder="To City"
+                    value={fltDest}
+                    onChange={(e) => setFltDest(e.target.value)}
+                    className="col-span-2 rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                  <input
+                    required
+                    placeholder="DXB"
+                    value={fltDestCode}
+                    onChange={(e) => setFltDestCode(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base uppercase sm:text-xs"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    required
+                    placeholder="Airline (Emirates)"
+                    value={fltAirline}
+                    onChange={(e) => setFltAirline(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                  <input
+                    required
+                    placeholder="Flight # (EK 511)"
+                    value={fltNum}
+                    onChange={(e) => setFltNum(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                </div>
+                <div className="grid grid-cols-3 gap-2">
+                  <input
+                    placeholder="Dep (09:00)"
+                    value={fltDep}
+                    onChange={(e) => setFltDep(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                  <input
+                    placeholder="Arr (12:30)"
+                    value={fltArr}
+                    onChange={(e) => setFltArr(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                  <input
+                    placeholder="3h 30m"
+                    value={fltDuration}
+                    onChange={(e) => setFltDuration(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    placeholder="Stops (Non-stop)"
+                    value={fltStops}
+                    onChange={(e) => setFltStops(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                  <select
+                    value={fltCabin}
+                    onChange={(e) => setFltCabin(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  >
+                    <option value="Economy">Economy</option>
+                    <option value="Premium Economy">Premium Economy</option>
+                    <option value="Business">Business</option>
+                    <option value="First Class">First Class</option>
+                  </select>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <input
+                    placeholder="Display Fare (₹ 15,000)"
+                    value={fltPrice}
+                    onChange={(e) => setFltPrice(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                  <input
+                    type="number"
+                    placeholder="Amount (15000)"
+                    value={fltAmount}
+                    onChange={(e) => setFltAmount(e.target.value)}
+                    className="rounded-lg border px-3 py-2 text-base sm:text-xs"
+                  />
+                </div>
+                <MediaUploadInput
+                  folder="flights"
+                  value={fltImage}
+                  onChange={setFltImage}
+                  label="Flight Destination Photo or Video"
+                  recommendedSize="1200 × 800 px (3:2 landscape) · Max 50 MB"
+                />
+                <button
+                  type="submit"
+                  className="w-full rounded-lg bg-indigo-600 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500"
+                >
+                  Add Flight
+                </button>
+              </form>
+
+              <div className="space-y-3 lg:col-span-8">
+                {flights.map((f) => (
+                  <div
+                    key={f.id}
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
+                  >
+                    <div className="flex items-center gap-3">
+                      <img
+                        src={f.image_url}
+                        alt={f.destination}
+                        className="h-14 w-20 rounded-lg object-cover"
+                      />
+                      <div>
+                        <h4 className="text-sm font-bold">
+                          {f.origin} ({f.origin_code}) → {f.destination} (
+                          {f.destination_code})
+                        </h4>
+                        <p className="text-xs text-slate-500">
+                          {f.airline} · {f.flight_number} · {f.duration} ·{" "}
+                          {f.stops} ·{" "}
+                          <span className="font-semibold text-indigo-700">
+                            {f.price_display}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => deleteFlight(f.id)}
+                      className="rounded-lg p-2 text-red-500 hover:bg-red-50"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* SOCIAL LINKS */}
+          {tab === "social" && (
+            <div className="max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-2xs">
+              <div className="flex items-center gap-2 text-indigo-700">
+                <Share2 className="h-5 w-5" />
+                <h3 className="text-base font-bold text-slate-900">
+                  Social Media &amp; Sidebar Links
+                </h3>
+              </div>
+              <p className="mt-1 text-xs text-slate-500">
+                Update the links for the floating left sidebar and footer icons.
+                The Call button automatically opens the Contact Us page.
+              </p>
+
+              <form onSubmit={saveSocialSettings} className="mt-5 space-y-3.5">
+                {[
+                  { label: "WhatsApp URL", key: "whatsapp_url", placeholder: "https://wa.me/918800637890" },
+                  { label: "Instagram URL", key: "instagram_url", placeholder: "https://instagram.com/yourhandle" },
+                  { label: "Facebook URL", key: "facebook_url", placeholder: "https://facebook.com/yourpage" },
+                  { label: "YouTube URL", key: "youtube_url", placeholder: "https://youtube.com/@yourchannel" },
+                  { label: "X (Twitter) URL", key: "x_url", placeholder: "https://x.com/yourhandle" },
+                  { label: "LinkedIn URL", key: "linkedin_url", placeholder: "https://linkedin.com/company/yourcompany" },
+                  { label: "Contact Phone Number", key: "phone_number", placeholder: "+918800637890" },
+                ].map((field) => (
+                  <div key={field.key}>
+                    <label className="mb-1 block text-xs font-semibold text-slate-700">
+                      {field.label}
+                    </label>
+                    <input
+                      type="text"
+                      value={social[field.key as keyof SiteSettings]}
+                      onChange={(e) =>
+                        setSocial((prev) => ({
+                          ...prev,
+                          [field.key]: e.target.value,
+                        }))
+                      }
+                      placeholder={field.placeholder}
+                      className="w-full rounded-xl border border-slate-300 px-3 py-2 text-base focus:border-indigo-500 focus:outline-none sm:text-xs"
+                    />
+                  </div>
+                ))}
+
+                <button
+                  type="submit"
+                  disabled={savingSocial}
+                  className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-2.5 text-xs font-semibold text-white hover:bg-indigo-500 disabled:opacity-60"
+                >
+                  <Save className="h-4 w-4" />
+                  {savingSocial ? "Saving..." : "Save Social Links"}
+                </button>
+              </form>
             </div>
           )}
 

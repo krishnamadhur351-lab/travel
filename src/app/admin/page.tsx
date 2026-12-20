@@ -23,6 +23,8 @@ export default async function AdminPage() {
     { data: testimonials },
     { data: subscribers },
     { data: users },
+    { data: flights },
+    { data: siteSettings },
   ] = await Promise.all([
     supabase
       .from("enquiries")
@@ -55,6 +57,11 @@ export default async function AdminPage() {
       .from("profiles")
       .select("*")
       .order("created_at", { ascending: false }),
+    supabase
+      .from("flights")
+      .select("*")
+      .order("created_at", { ascending: false }),
+    supabase.from("site_settings").select("*").eq("id", "default").single(),
   ]);
 
   return (
@@ -70,6 +77,8 @@ export default async function AdminPage() {
       initialTestimonials={testimonials || []}
       initialSubscribers={subscribers || []}
       initialUsers={users || []}
+      initialFlights={flights || []}
+      initialSiteSettings={siteSettings}
     />
   );
 }
