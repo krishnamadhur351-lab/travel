@@ -7,7 +7,6 @@ export default async function HomePage() {
   const [
     { data: destinations },
     { data: flights },
-    { data: blogs },
     { data: testimonials },
   ] = await Promise.all([
     supabase
@@ -20,10 +19,6 @@ export default async function HomePage() {
       .eq("is_featured", true)
       .order("price_amount", { ascending: true }),
     supabase
-      .from("blogs")
-      .select("*")
-      .order("published_at", { ascending: false }),
-    supabase
       .from("testimonials")
       .select("*")
       .eq("is_approved", true)
@@ -34,7 +29,6 @@ export default async function HomePage() {
     <HomeSections
       destinations={destinations || []}
       flights={flights || []}
-      blogs={blogs || []}
       testimonials={testimonials || []}
     />
   );

@@ -135,9 +135,6 @@ export function Navbar() {
             <Link href="/hotels" className="transition hover:text-[#e07a5f]">
               Hotels
             </Link>
-            <Link href="/blogs" className="transition hover:text-[#e07a5f]">
-              Journal
-            </Link>
           </nav>
 
           {/* Right Actions */}
@@ -265,7 +262,6 @@ export function Navbar() {
                   { href: "/gallery", label: "Photo Gallery", icon: ImageIcon },
                   { href: "/about-us", label: "About Us", icon: Info },
                   { href: "/contact-us", label: "Contact Us", icon: Mail },
-                  { href: "/blogs", label: "Travel Journal", icon: BookOpen },
                   {
                     href: "/refund-cancellation",
                     label: "Refund & Cancellation",

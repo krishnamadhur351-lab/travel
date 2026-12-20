@@ -17,12 +17,10 @@ import {
   Heart,
   Zap,
   Star,
-  Calendar,
 } from "lucide-react";
 import type {
   Destination,
   Flight,
-  BlogPost,
   Testimonial,
 } from "@/lib/types";
 import { useUI } from "./UIProvider";
@@ -30,12 +28,10 @@ import { useUI } from "./UIProvider";
 export function HomeSections({
   destinations,
   flights,
-  blogs,
   testimonials,
 }: {
   destinations: Destination[];
   flights: Flight[];
-  blogs: BlogPost[];
   testimonials: Testimonial[];
 }) {
   const router = useRouter();
@@ -459,54 +455,6 @@ export function HomeSections({
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 6. JOURNAL */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#e07a5f]">
-              Travel Journal
-            </span>
-            <h2 className="font-display mt-1 text-3xl font-bold text-[#182226]">
-              Guides &amp; Inspiration
-            </h2>
-          </div>
-          <Link
-            href="/blogs"
-            className="text-xs font-bold text-[#0f4c5c] hover:text-[#e07a5f]"
-          >
-            All Articles →
-          </Link>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {blogs.slice(0, 4).map((blog) => (
-            <Link
-              key={blog.id}
-              href={`/blogs/${blog.slug}`}
-              className="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xs transition hover:shadow-lg"
-            >
-              <img
-                src={blog.image_url}
-                alt={blog.title}
-                className="h-44 w-full object-cover transition duration-500 group-hover:scale-105"
-              />
-              <div className="p-4">
-                <p className="flex items-center gap-1.5 text-[11px] font-semibold text-[#e07a5f]">
-                  <Calendar className="h-3 w-3" />
-                  {blog.published_at}
-                </p>
-                <h3 className="mt-1.5 line-clamp-2 text-sm font-bold text-[#182226] group-hover:text-[#0f4c5c]">
-                  {blog.title}
-                </h3>
-                <p className="mt-1.5 line-clamp-2 text-xs text-gray-500">
-                  {blog.excerpt}
-                </p>
-              </div>
-            </Link>
-          ))}
         </div>
       </section>
     </div>
